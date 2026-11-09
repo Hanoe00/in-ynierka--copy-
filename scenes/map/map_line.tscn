@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b3jcqvlog1vlu"]
+
+[ext_resource type="Texture2D" uid="uid://cjfgsypyiulqv" path="res://art/footprintsrot2.png" id="1_hx6oq"]
+
+[node name="MapLine" type="Line2D" unique_id=1020966394]
+texture_repeat = 2
+texture = ExtResource("1_hx6oq")
+texture_mode = 1

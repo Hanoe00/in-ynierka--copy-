@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://xh25xiiah68a"]
+
+[ext_resource type="Script" uid="uid://lkj8cd25ooqx" path="res://scenes/map/map_generator.gd" id="1_sxf4j"]
+[ext_resource type="Script" uid="uid://d1lpiuor6m2gr" path="res://scenes/map/map.gd" id="1_tqkkf"]
+
+[sub_resource type="Gradient" id="Gradient_sxf4j"]
+colors = PackedColorArray(0.56191075, 0.42821276, 0.23592979, 1, 0.74214464, 0.64424473, 0.47851527, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_chwvg"]
+gradient = SubResource("Gradient_sxf4j")
+width = 40
+
+[node name="Map" type="Node2D" unique_id=564674371]
+script = ExtResource("1_tqkkf")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1203469287]
+
+[node name="Lines" type="Node2D" parent="Visuals" unique_id=351931655]
+unique_name_in_owner = true
+
+[node name="Rooms" type="Node2D" parent="Visuals" unique_id=1181614188]
+unique_name_in_owner = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=33540043]
+offset = Vector2(128, 72)
+
+[node name="MapGenerator" type="Node" parent="." unique_id=1246531157]
+script = ExtResource("1_sxf4j")
+
+[node name="MapBackground" type="CanvasLayer" parent="." unique_id=360716292]
+layer = -1
+
+[node name="Texture" type="TextureRect" parent="MapBackground" unique_id=650983124]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_chwvg")

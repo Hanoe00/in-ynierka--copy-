@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://doxns63aorqbg"]
+
+[ext_resource type="Theme" uid="uid://b33dsfpy1on7u" path="res://main_theme.tres" id="1_gy3gl"]
+[ext_resource type="Script" uid="uid://djd2qfbygvsy0" path="res://scenes/card_ui/card_ui.gd" id="2_els2s"]
+[ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="3_ci03s"]
+[ext_resource type="StyleBox" uid="uid://ck083e8ky2wnm" path="res://scenes/card_ui/card_base_style.tres" id="3_js3ux"]
+[ext_resource type="Script" uid="uid://dpunjirf5kkva" path="res://scenes/card_ui/card_state_machine.gd" id="3_psaan"]
+[ext_resource type="Script" uid="uid://wm0yc1xofmqi" path="res://scenes/card_ui/card_states/card_base_state.gd" id="4_orrkt"]
+[ext_resource type="Script" uid="uid://buh4bdkxlmxfs" path="res://scenes/card_ui/card_states/card_clicked_state.gd" id="5_yxx8x"]
+[ext_resource type="Script" uid="uid://d3xu4llycxp8k" path="res://scenes/card_ui/card_states/card_draging_state.gd" id="6_ci03s"]
+[ext_resource type="Script" uid="uid://cyx22wrho7eoo" path="res://scenes/card_ui/card_states/card_realesed_state.gd" id="7_js3ux"]
+[ext_resource type="Script" uid="uid://emcmn5fs51bt" path="res://scenes/card_ui/card_states/card_aiming_state.gd" id="8_yxx8x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
+size = Vector2(25, 30)
+
+[node name="CardUI" type="Control" unique_id=566700010]
+custom_minimum_size = Vector2(25, 30)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -231.0
+offset_bottom = -114.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_gy3gl")
+script = ExtResource("2_els2s")
+
+[node name="Panel" type="Panel" parent="." unique_id=1072704060]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("3_js3ux")
+
+[node name="Cost" type="Label" parent="." unique_id=1041357668]
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="." unique_id=582360001]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_ci03s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DropPointDetector" type="Area2D" parent="." unique_id=1575005017]
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DropPointDetector" unique_id=1291771286]
+position = Vector2(12.5, 15)
+shape = SubResource("RectangleShape2D_52qdk")
+
+[node name="CardStateMachine" type="Node" parent="." unique_id=316035025 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_psaan")
+initial_state = NodePath("CardBaseState")
+
+[node name="CardBaseState" type="Node" parent="CardStateMachine" unique_id=958597552]
+script = ExtResource("4_orrkt")
+
+[node name="CardClickedState" type="Node" parent="CardStateMachine" unique_id=439111814]
+script = ExtResource("5_yxx8x")
+state = 1
+
+[node name="CardDragingState" type="Node" parent="CardStateMachine" unique_id=620526977]
+script = ExtResource("6_ci03s")
+state = 2
+
+[node name="CardRealesedState" type="Node" parent="CardStateMachine" unique_id=1837679401]
+script = ExtResource("7_js3ux")
+state = 4
+
+[node name="CardAimingState" type="Node" parent="CardStateMachine" unique_id=1838176470]
+script = ExtResource("8_yxx8x")
+state = 3
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="area_entered" from="DropPointDetector" to="." method="_on_drop_point_detector_area_entered"]
+[connection signal="area_exited" from="DropPointDetector" to="." method="_on_drop_point_detector_area_exited"]

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ck5apngrqv0yb"]
+
+[ext_resource type="Theme" uid="uid://b33dsfpy1on7u" path="res://main_theme.tres" id="1_08kyh"]
+[ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="2_3ktwi"]
+[ext_resource type="Script" uid="uid://d25h3yqnyhdw0" path="res://scenes/ui/stats_ui.gd" id="2_7klq2"]
+[ext_resource type="Texture2D" uid="uid://dqhl4ynapxo3s" path="res://art/hotspring_restinggrounds_room.png" id="3_7klq2"]
+
+[node name="StatsUI" type="HBoxContainer" unique_id=1323891496]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_right = 45.0
+offset_bottom = 16.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("1_08kyh")
+alignment = 1
+script = ExtResource("2_7klq2")
+
+[node name="Block" type="HBoxContainer" parent="." unique_id=1070199993]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BlockIMG" type="TextureRect" parent="Block" unique_id=729241511]
+layout_mode = 2
+texture = ExtResource("2_3ktwi")
+stretch_mode = 5
+
+[node name="BlockLabel" type="Label" parent="Block" unique_id=1931936553]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("1_08kyh")
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Health" type="HBoxContainer" parent="." unique_id=705210198]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HealthIMG" type="TextureRect" parent="Health" unique_id=442171265]
+layout_mode = 2
+texture = ExtResource("3_7klq2")
+stretch_mode = 5
+
+[node name="HealthLabel" type="Label" parent="Health" unique_id=515842299]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("1_08kyh")
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
