@@ -1,15 +1,21 @@
 extends CardState
 
 func enter() -> void:
-	
 	if not card_ui.is_node_ready():
 		await card_ui.ready
 	
 	if card_ui.tween and card_ui.tween.is_running():
 		card_ui.tween.kill()
+		
 	card_ui.panel.set("theme_override_styles/panel", card_ui.BASE_STYLE)
 	card_ui.reparent_requested.emit(card_ui)
+	
+	card_ui.disabled = false
+	if card_ui.char_stats:
+		card_ui.playable = card_ui.char_stats.can_play_card(card_ui.card)
+	
 	card_ui.pivot_offset = Vector2.ZERO
+	Events.tooltip_hide_requested.emit()
 
 func on_gui_input(event:InputEvent) ->void:
 	if not card_ui.playable or card_ui.disabled:
@@ -24,9 +30,11 @@ func on_mouse_entered() ->void:
 		return
 	
 	card_ui.panel.set("theme_override_styles/panel", card_ui.HOVER_STYLE)
+	Events.card_tooltip_requested.emit(card_ui.card.icon, card_ui.card.tooltip_text)
 
 func on_mouse_exited() -> void:
 	if not card_ui.playable or card_ui.disabled:
 		return
 	
 	card_ui.panel.set("theme_override_styles/panel", card_ui.BASE_STYLE)
+	Events.tooltip_hide_requested.emit()

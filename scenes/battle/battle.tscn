@@ -1,21 +1,25 @@
 [gd_scene format=3 uid="uid://b4urlwm5hxni6"]
 
 [ext_resource type="Texture2D" uid="uid://dlf357l8w873d" path="res://art/Bez tytułu.png" id="1_ffvsa"]
-[ext_resource type="PackedScene" uid="uid://doxns63aorqbg" path="res://scenes/card_ui/card_ui.tscn" id="2_ffvsa"]
+[ext_resource type="Script" uid="uid://orld8uxrjel3" path="res://scenes/battle/battle.gd" id="1_kd6yx"]
 [ext_resource type="Script" uid="uid://ys7ieisgyrgx" path="res://scenes/ui/hand.gd" id="2_xd4uy"]
 [ext_resource type="PackedScene" uid="uid://d33xedhjc84xc" path="res://scenes/enemy/enemy.tscn" id="3_oiw7q"]
 [ext_resource type="PackedScene" uid="uid://cn7y06hymr35" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_pll4o"]
 [ext_resource type="PackedScene" uid="uid://cawiyb76yagyw" path="res://scenes/player/player.tscn" id="4_fisqk"]
 [ext_resource type="Resource" uid="uid://clk00gro8ufcg" path="res://enemies/test_enemy/test_enemy.tres" id="4_mxe8n"]
 [ext_resource type="Resource" uid="uid://147ygad8r7qt" path="res://characters/warrior/warrior.tres" id="5_mxe8n"]
-[ext_resource type="Resource" uid="uid://brvwubbmlu2a4" path="res://characters/warrior/cards/warrior_axe_attack.tres" id="5_pll4o"]
-[ext_resource type="Resource" uid="uid://douwkph0wpjsk" path="res://characters/warrior/cards/warrior_block.tres" id="6_py4tk"]
+[ext_resource type="Script" uid="uid://7pmktj683yge" path="res://scenes/ui/battle_ui.gd" id="7_icoan"]
+[ext_resource type="Script" uid="uid://dx26b70puct67" path="res://scenes/player/player_handler.gd" id="8_mxe8n"]
+[ext_resource type="PackedScene" uid="uid://bdlxiufsvj4m6" path="res://scenes/ui/tooltip.tscn" id="12_icoan"]
 [ext_resource type="PackedScene" uid="uid://yy00qj8qxq6f" path="res://scenes/ui/mana_ui.tscn" id="12_mxe8n"]
+[ext_resource type="Theme" uid="uid://b33dsfpy1on7u" path="res://main_theme.tres" id="13_icoan"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
 size = Vector2(256, 100)
 
 [node name="Battle" type="Node2D" unique_id=37123962]
+script = ExtResource("1_kd6yx")
+char_stats = ExtResource("5_mxe8n")
 metadata/_edit_lock_ = true
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1867731386]
@@ -44,7 +48,12 @@ stats = ExtResource("5_mxe8n")
 
 [node name="CardTargetSelector" parent="." unique_id=1788698062 instance=ExtResource("3_pll4o")]
 
+[node name="PlayerHandler" type="Node" parent="." unique_id=740984526 node_paths=PackedStringArray("hand")]
+script = ExtResource("8_mxe8n")
+hand = NodePath("../BattleUI/Hand")
+
 [node name="BattleUI" type="CanvasLayer" parent="." unique_id=410051586 groups=["ui_layer"]]
+script = ExtResource("7_icoan")
 
 [node name="Hand" type="HBoxContainer" parent="BattleUI" unique_id=1118976516]
 anchors_preset = 7
@@ -60,20 +69,25 @@ grow_vertical = 0
 alignment = 1
 script = ExtResource("2_xd4uy")
 
-[node name="CardUI" parent="BattleUI/Hand" unique_id=566700010 instance=ExtResource("2_ffvsa")]
-layout_mode = 2
-card = ExtResource("5_pll4o")
-char_stats = ExtResource("5_mxe8n")
-
-[node name="CardUI2" parent="BattleUI/Hand" unique_id=111120210 instance=ExtResource("2_ffvsa")]
-layout_mode = 2
-card = ExtResource("5_pll4o")
-char_stats = ExtResource("5_mxe8n")
-
-[node name="CardUI3" parent="BattleUI/Hand" unique_id=717539143 instance=ExtResource("2_ffvsa")]
-layout_mode = 2
-card = ExtResource("6_py4tk")
-char_stats = ExtResource("5_mxe8n")
-
 [node name="ManaUI" parent="BattleUI" unique_id=1733236771 instance=ExtResource("12_mxe8n")]
 char_stats = ExtResource("5_mxe8n")
+
+[node name="Tooltip" parent="BattleUI" unique_id=690701152 instance=ExtResource("12_icoan")]
+offset_top = 2.0
+offset_bottom = 38.0
+
+[node name="EndTurnButton" type="Button" parent="BattleUI" unique_id=1442060437]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -20.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("13_icoan")
+text = "End Turn"

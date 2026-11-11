@@ -41,6 +41,8 @@ func _on_transition_requested(from: CardState, to:CardState.State) ->void:
 	var new_state : CardState = states[to]
 	if not new_state:
 		return
+	if from.has_method("exit"):
+		from.exit()
 	
 	new_state.enter()
 	current_state = new_state
