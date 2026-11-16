@@ -6,13 +6,17 @@
 [ext_resource type="PackedScene" uid="uid://d33xedhjc84xc" path="res://scenes/enemy/enemy.tscn" id="3_oiw7q"]
 [ext_resource type="PackedScene" uid="uid://cn7y06hymr35" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_pll4o"]
 [ext_resource type="PackedScene" uid="uid://cawiyb76yagyw" path="res://scenes/player/player.tscn" id="4_fisqk"]
-[ext_resource type="Resource" uid="uid://clk00gro8ufcg" path="res://enemies/test_enemy/test_enemy.tres" id="4_mxe8n"]
+[ext_resource type="Resource" uid="uid://b06eq5bkhnsi7" path="res://enemies/test_enemy/enemy.tres" id="5_icoan"]
 [ext_resource type="Resource" uid="uid://147ygad8r7qt" path="res://characters/warrior/warrior.tres" id="5_mxe8n"]
+[ext_resource type="Script" uid="uid://bueyvcvavv1hq" path="res://scenes/enemy/enemy_handler.gd" id="6_kd6yx"]
 [ext_resource type="Script" uid="uid://7pmktj683yge" path="res://scenes/ui/battle_ui.gd" id="7_icoan"]
 [ext_resource type="Script" uid="uid://dx26b70puct67" path="res://scenes/player/player_handler.gd" id="8_mxe8n"]
+[ext_resource type="Resource" uid="uid://xtlbchr7aec7" path="res://enemies/cus/cus_enemy.tres" id="9_6ofp8"]
 [ext_resource type="PackedScene" uid="uid://bdlxiufsvj4m6" path="res://scenes/ui/tooltip.tscn" id="12_icoan"]
 [ext_resource type="PackedScene" uid="uid://yy00qj8qxq6f" path="res://scenes/ui/mana_ui.tscn" id="12_mxe8n"]
 [ext_resource type="Theme" uid="uid://b33dsfpy1on7u" path="res://main_theme.tres" id="13_icoan"]
+[ext_resource type="Script" uid="uid://cr41jjme12k0e" path="res://scenes/ui/red_flash.gd" id="15_t1kk3"]
+[ext_resource type="PackedScene" uid="uid://b6235cw18wyem" path="res://scenes/ui/battle_over_panel.tscn" id="16_n6gaa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
 size = Vector2(256, 100)
@@ -37,16 +41,27 @@ position = Vector2(128, 50)
 shape = SubResource("RectangleShape2D_52qdk")
 debug_color = Color(0, 0.6, 0.69803923, 0.29411766)
 
-[node name="Enemy" parent="." unique_id=48869274 instance=ExtResource("3_oiw7q")]
-position = Vector2(219, 70)
-stats = ExtResource("4_mxe8n")
-
 [node name="Player" parent="." unique_id=134764940 instance=ExtResource("4_fisqk")]
 position = Vector2(89, 63)
 scale = Vector2(1.1, 1.1)
 stats = ExtResource("5_mxe8n")
 
 [node name="CardTargetSelector" parent="." unique_id=1788698062 instance=ExtResource("3_pll4o")]
+
+[node name="EnemyHandler" type="Node2D" parent="." unique_id=801064279]
+script = ExtResource("6_kd6yx")
+
+[node name="CEnemy2" parent="EnemyHandler" unique_id=57888784 instance=ExtResource("3_oiw7q")]
+position = Vector2(169, 59)
+stats = ExtResource("9_6ofp8")
+
+[node name="TEnemy" parent="EnemyHandler" unique_id=48869274 instance=ExtResource("3_oiw7q")]
+position = Vector2(204, 70)
+stats = ExtResource("5_icoan")
+
+[node name="CEnemy" parent="EnemyHandler" unique_id=1047638676 instance=ExtResource("3_oiw7q")]
+position = Vector2(237, 52)
+stats = ExtResource("9_6ofp8")
 
 [node name="PlayerHandler" type="Node" parent="." unique_id=740984526 node_paths=PackedStringArray("hand")]
 script = ExtResource("8_mxe8n")
@@ -91,3 +106,26 @@ grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_icoan")
 text = "End Turn"
+
+[node name="RedFlash" type="CanvasLayer" parent="." unique_id=1122366782]
+layer = 2
+script = ExtResource("15_t1kk3")
+
+[node name="ColorRect" type="ColorRect" parent="RedFlash" unique_id=1447446742]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7921569, 0.22352941, 0.23921569, 0)
+
+[node name="Timer" type="Timer" parent="RedFlash" unique_id=1167494462]
+wait_time = 0.1
+one_shot = true
+
+[node name="BattleOverLayer" type="CanvasLayer" parent="." unique_id=1276655973]
+layer = 2
+
+[node name="BattleOverPanel" parent="BattleOverLayer" unique_id=1767132846 instance=ExtResource("16_n6gaa")]
+visible = false

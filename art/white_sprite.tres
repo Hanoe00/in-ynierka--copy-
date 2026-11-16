@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://djooaqb1dpyjg"]
+
+[ext_resource type="Shader" uid="uid://dx1ab7tv8qgv1" path="res://art/enemy.gdshader" id="1_jk04x"]
+
+[resource]
+shader = ExtResource("1_jk04x")

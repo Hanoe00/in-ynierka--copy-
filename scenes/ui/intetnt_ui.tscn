@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cwrgje1as61ir"]
+
+[ext_resource type="Script" uid="uid://cfrlrhmgwn10w" path="res://scenes/ui/intetnt_ui.gd" id="1_dlaxc"]
+[ext_resource type="Texture2D" uid="uid://ocaidf2yh4wk" path="res://art/anvil-blacksmith_room.png" id="1_hjkgw"]
+
+[node name="IntetntUI" type="HBoxContainer" unique_id=546293232]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 14.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+alignment = 1
+script = ExtResource("1_dlaxc")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=644106093]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture = ExtResource("1_hjkgw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="." unique_id=1455935293]
+layout_mode = 2
+size_flags_vertical = 1
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1

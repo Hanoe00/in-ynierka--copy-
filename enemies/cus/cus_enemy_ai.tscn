@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d0f5gs0seg5sp"]
+
+[ext_resource type="Script" uid="uid://uak3vds11akt" path="res://scenes/enemy/enemy_action_picker.gd" id="1_h2xg2"]
+[ext_resource type="Script" uid="uid://enkhw064cfed" path="res://enemies/test_enemy/t_attack_action.gd" id="2_wr3yc"]
+[ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="3_6qhbr"]
+[ext_resource type="Script" uid="uid://5m37urf6r44u" path="res://custom_resources/intent.gd" id="4_ocyt5"]
+[ext_resource type="Script" uid="uid://bn60off0id4hw" path="res://enemies/test_enemy/t_block_action.gd" id="5_2fq6u"]
+[ext_resource type="Texture2D" uid="uid://ocaidf2yh4wk" path="res://art/anvil-blacksmith_room.png" id="6_8kt4m"]
+[ext_resource type="Script" uid="uid://ds2c1gdwfgokm" path="res://enemies/test_enemy/t_mega_block_action.gd" id="7_46hr7"]
+
+[sub_resource type="Resource" id="Resource_kd6yx"]
+script = ExtResource("4_ocyt5")
+number = "7"
+icon = ExtResource("3_6qhbr")
+metadata/_custom_type_script = "uid://5m37urf6r44u"
+
+[sub_resource type="Resource" id="Resource_t1kk3"]
+script = ExtResource("4_ocyt5")
+number = "6"
+icon = ExtResource("6_8kt4m")
+metadata/_custom_type_script = "uid://5m37urf6r44u"
+
+[sub_resource type="Resource" id="Resource_n6gaa"]
+script = ExtResource("4_ocyt5")
+number = "10"
+icon = ExtResource("6_8kt4m")
+metadata/_custom_type_script = "uid://5m37urf6r44u"
+
+[node name="TestEnemyAI" type="Node" unique_id=394580182]
+script = ExtResource("1_h2xg2")
+
+[node name="AttackAction" type="Node" parent="." unique_id=99702742]
+script = ExtResource("2_wr3yc")
+intent = SubResource("Resource_kd6yx")
+type = 1
+chance_weight = 3.0
+
+[node name="BlockAction" type="Node" parent="." unique_id=1225964332]
+script = ExtResource("5_2fq6u")
+intent = SubResource("Resource_t1kk3")
+type = 1
+chance_weight = 1.0
+
+[node name="MegaBlockAction" type="Node" parent="." unique_id=705034417]
+script = ExtResource("7_46hr7")
+intent = SubResource("Resource_n6gaa")

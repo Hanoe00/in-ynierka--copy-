@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://xtlbchr7aec7"]
+
+[ext_resource type="Script" uid="uid://dajul8h365nfl" path="res://custom_resources/enemy_stats.gd" id="1_l5086"]
+[ext_resource type="PackedScene" uid="uid://d0f5gs0seg5sp" path="res://enemies/cus/cus_enemy_ai.tscn" id="1_mh4x2"]
+[ext_resource type="Texture2D" uid="uid://b5tnb151rxk41" path="res://art/skull-monster_room.png" id="1_vrev0"]
+
+[resource]
+script = ExtResource("1_l5086")
+ai = ExtResource("1_mh4x2")
+max_health = 8
+art = ExtResource("1_vrev0")
+metadata/_custom_type_script = "uid://dajul8h365nfl"
