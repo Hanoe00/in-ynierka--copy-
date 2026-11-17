@@ -1,7 +1,7 @@
 class_name Tooltip
 extends PanelContainer
 
-@export var fade_seconds := 2
+@export var fade_seconds := 1
 
 @onready var tooltip_icon: TextureRect = %TooltipIcon
 @onready var tooltip_text_label: RichTextLabel = %TooltipText

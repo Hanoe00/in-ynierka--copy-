@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d33xedhjc84xc"]
 
-[ext_resource type="Texture2D" uid="uid://dfb58i3lhq704" path="res://icon.svg" id="1_4a83h"]
 [ext_resource type="Script" uid="uid://cj5tocv7fswnl" path="res://scenes/enemy/enemy.gd" id="1_tjssy"]
 [ext_resource type="Texture2D" uid="uid://np2u4x7rs0f3" path="res://art/strzałka.png" id="2_40wdo"]
+[ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="2_gl05p"]
 [ext_resource type="PackedScene" uid="uid://ck5apngrqv0yb" path="res://scenes/ui/stats_ui.tscn" id="3_tjssy"]
 [ext_resource type="PackedScene" uid="uid://cwrgje1as61ir" path="res://scenes/ui/intetnt_ui.tscn" id="5_gl05p"]
 
@@ -13,15 +13,14 @@ collision_layer = 4
 script = ExtResource("1_tjssy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1059060886]
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("1_4a83h")
+texture = ExtResource("2_gl05p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=915603393]
 shape = SubResource("RectangleShape2D_chwvg")
 
 [node name="arrow" type="Sprite2D" parent="." unique_id=1868509874]
 visible = false
-position = Vector2(13.999999, 9.947598e-14)
+position = Vector2(20, 1.4210856e-13)
 rotation = -3.1415927
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_40wdo")

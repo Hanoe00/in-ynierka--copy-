@@ -8,7 +8,7 @@
 script = ExtResource("1_gmlin")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1462593488]
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_lvxji")
 
 [node name="StatsUI" parent="." unique_id=1323891496 instance=ExtResource("2_gmlin")]
