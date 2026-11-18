@@ -6,5 +6,5 @@ extends Effect
 
 var member_var := 0 
 
-func execute(_targets:Array[Node]) ->void:
+func execute(targets:Array[Node]) ->void:
 	print("effect!")

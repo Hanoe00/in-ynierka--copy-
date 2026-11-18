@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://b33dsfpy1on7u"]
 
-[ext_resource type="FontFile" uid="uid://c7qhypop0qsfk" path="res://ARCADECLASSIC.TTF" id="1_470mv"]
+[ext_resource type="FontFile" uid="uid://eroqrx0s3y48" path="res://LowresPixel-Regular.otf" id="1_58jnp"]
 [ext_resource type="StyleBox" uid="uid://ck083e8ky2wnm" path="res://scenes/card_ui/card_base_style.tres" id="1_a2l2q"]
 [ext_resource type="StyleBox" uid="uid://c1p6xwqropscd" path="res://scenes/card_ui/card_hover_style.tres" id="2_0omi4"]
 
@@ -23,7 +23,7 @@ border_width_bottom = 1
 border_color = Color(0.5045606, 0.4951877, 0.15054405, 1)
 
 [resource]
-default_font = ExtResource("1_470mv")
+default_font = ExtResource("1_58jnp")
 default_font_size = 6
 Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_disabled_color = Color(0, 0, 0, 1)
@@ -43,7 +43,7 @@ Button/constants/h_separation = 0
 Button/constants/icon_max_width = 0
 Button/constants/outline_size = 0
 Button/font_sizes/font_size = 6
-Button/fonts/font = ExtResource("1_470mv")
+Button/fonts/font = ExtResource("1_58jnp")
 Button/styles/disabled = SubResource("StyleBoxFlat_58jnp")
 Button/styles/focus = SubResource("StyleBoxEmpty_52qdk")
 Button/styles/hover = ExtResource("2_0omi4")

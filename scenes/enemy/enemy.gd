@@ -8,8 +8,8 @@ const WHITE_SPRITE_MATERIAL :=preload("res://art/white_sprite.tres")
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var arrow: Sprite2D = $arrow
-@onready var stats_ui: StatsUI = $StatsUI as StatsUI
-@onready var intetnt_ui: IntetntUI = $IntetntUI as IntetntUI
+@onready var stats_ui: StatsUI = $StatsUI 
+@onready var intetnt_ui: IntetntUI = $IntetntUI 
 
 var enemy_action_picker : EnemyActionPicker
 var current_action: EnemyAction : set = set_current_action

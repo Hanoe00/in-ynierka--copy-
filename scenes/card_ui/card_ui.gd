@@ -14,7 +14,7 @@ const HOVER_STYLE :=preload("uid://c1p6xwqropscd")
 @onready var cost: Label = $Cost
 @onready var icon: TextureRect = $Icon
 @onready var drop_point_detector: Area2D = $DropPointDetector
-@onready var card_state_machine : CardStateMachine = $CardStateMachine as CardStateMachine
+@onready var card_state_machine : CardStateMachine = $CardStateMachine
 @onready var targets: Array[Node] = []
 
 var original_index := 0

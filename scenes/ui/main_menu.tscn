@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://ceq2awn3sld3"]
+
+[ext_resource type="Script" uid="uid://hkxj1mpd236b" path="res://scenes/ui/main_menu.gd" id="1_fe2o3"]
+[ext_resource type="Texture2D" uid="uid://12rsub8hyhej" path="res://art/tresure-tresure_room.png" id="1_sl1te"]
+
+[sub_resource type="Gradient" id="Gradient_fe2o3"]
+colors = PackedColorArray(0.5027213, 0.23968229, 0.13277927, 1, 0.23399544, 0.108445324, 0.05337137, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_52qdk"]
+gradient = SubResource("Gradient_fe2o3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_52qdk"]
+shadow_color = Color(0.6113192, 0.48980087, 0.15083542, 0.54509807)
+
+[node name="MainMenu" type="Control" unique_id=2138703305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fe2o3")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1334793844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_52qdk")
+
+[node name="Title" type="Label" parent="." unique_id=1976078440]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -63.0
+offset_right = 68.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MY ROGUELIKE GAME"
+label_settings = SubResource("LabelSettings_52qdk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1499471342]
+custom_minimum_size = Vector2(15, 16)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -27.0
+offset_right = 30.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=1502467157]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+text = "CONTINUE"
+
+[node name="NewRun" type="Button" parent="VBoxContainer" unique_id=1582109392]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+text = "NEW   RUN"
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=257921203]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+text = "EXIT
+"
+
+[node name="Character" type="Sprite2D" parent="." unique_id=1914305910]
+position = Vector2(222, 119)
+scale = Vector2(4, 4)
+texture = ExtResource("1_sl1te")
+
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/NewRun" to="." method="_on_new_run_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

@@ -3,5 +3,5 @@
 
 extends Card
 
-func apply_effects(_targets:Array[Node]) ->void:
+func apply_effects(targets:Array[Node]) ->void:
 	print("awsome")

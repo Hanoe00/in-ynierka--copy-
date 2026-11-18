@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://cw5tj0sm2f1gv"]
+
+[ext_resource type="Script" uid="uid://d21o0isiml47l" path="res://scenes/ui/character_selector.gd" id="1_als7e"]
+[ext_resource type="Theme" uid="uid://b33dsfpy1on7u" path="res://main_theme.tres" id="2_mswbi"]
+[ext_resource type="Resource" uid="uid://dbvv2nfx2p5dw" path="res://scenes/Run/run_startup.tres" id="2_to3sr"]
+[ext_resource type="Texture2D" uid="uid://ocaidf2yh4wk" path="res://art/anvil-blacksmith_room.png" id="3_uigap"]
+[ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="4_als7e"]
+
+[sub_resource type="Gradient" id="Gradient_fe2o3"]
+colors = PackedColorArray(0.5027213, 0.23968229, 0.13277927, 1, 0.23399544, 0.108445324, 0.05337137, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_52qdk"]
+gradient = SubResource("Gradient_fe2o3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_52qdk"]
+shadow_color = Color(0.6113192, 0.48980087, 0.15083542, 0.54509807)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xwjma"]
+font_size = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_chwvg"]
+font_size = 12
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_als7e"]
+
+[node name="CharacterSelector" type="Control" unique_id=2138703305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_als7e")
+run_startup = ExtResource("2_to3sr")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1334793844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_52qdk")
+
+[node name="Info" type="Label" parent="." unique_id=1976078440]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -63.0
+offset_right = 68.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Chose your hero"
+label_settings = SubResource("LabelSettings_52qdk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Information" type="Label" parent="." unique_id=307333457]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.5
+offset_top = -7.0
+offset_right = 60.5
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_mswbi")
+text = "More characters will  be added in future updates"
+label_settings = SubResource("LabelSettings_xwjma")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1501353675]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -43.5
+offset_right = -32.0
+offset_bottom = 58.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1260267581]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "Warrior"
+label_settings = SubResource("LabelSettings_chwvg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=1795599712]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_mswbi")
+bbcode_enabled = true
+text = "description description
+description"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterPortrait" type="TextureRect" parent="VBoxContainer" unique_id=919426846]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("3_uigap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="." unique_id=2015035032]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -21.0
+offset_right = -8.0
+offset_bottom = -7.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_mswbi")
+text = "START"
+
+[node name="CharacterButtons" type="HBoxContainer" parent="." unique_id=719724790]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -13.0
+offset_right = 98.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="WarriorButton" type="Button" parent="CharacterButtons" unique_id=1659398171]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_als7e")
+
+[node name="Icon" type="TextureRect" parent="CharacterButtons/WarriorButton" unique_id=1224638208]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_als7e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharacterButton" type="Button" parent="CharacterButtons" unique_id=986108339]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+disabled = true
+toggle_mode = true
+button_group = SubResource("ButtonGroup_als7e")
+
+[node name="Icon" type="TextureRect" parent="CharacterButtons/CharacterButton" unique_id=2006972515]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharacterButton2" type="Button" parent="CharacterButtons" unique_id=1689232333]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+disabled = true
+toggle_mode = true
+button_group = SubResource("ButtonGroup_als7e")
+
+[node name="Icon" type="TextureRect" parent="CharacterButtons/CharacterButton2" unique_id=1937683128]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CharacterButtons/WarriorButton" to="." method="_on_warrior_button_pressed"]
+[connection signal="pressed" from="CharacterButtons/CharacterButton" to="." method="_on_character_button_pressed"]
+[connection signal="pressed" from="CharacterButtons/CharacterButton2" to="." method="_on_character_button_2_pressed"]

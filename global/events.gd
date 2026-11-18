@@ -22,6 +22,18 @@ signal enemy_turn_ended
 
 #battle related events
 signal battle_over_screen_requested(text: String, type: BattleOverPanel.Type)
+signal battle_won
 
 #map related signals
 signal map_exited(room:Room)
+
+#shop related events
+signal shop_exited
+#blacksmith related events
+signal blacksmith_exited
+#resting grounds related events
+signal resting_grounds_exited
+# tresure room related events
+signal tresure_room_exited
+#battle reword related events
+signal battle_reward_exited
