@@ -14,6 +14,9 @@ const RESTING_GROUNDS_ROOM_WEIGHT := 4.0
 const BLACKSMITH_ROOM_WEIGHT := 2
 const TRESURE_ROOM_WEIGHT := 2
 #const ELITE_ROOM_WEIGHT := 4
+
+@export var battle_stats_pool: BattleStatsPool
+
 # dictiornary for teh code for each room where const weights gonna be added
 var random_room_type_weights ={
 	Room.Type.MONSTER: 0.0,
@@ -38,6 +41,8 @@ func generate_map() -> Array[Array]:
 		var current_j := j
 		for i in FLOORS -1:
 			current_j = _setup_connection(i,current_j) # updating current_j long with upword movement of generating the path
+	
+	battle_stats_pool.setup()
 	
 	_setup_boss_room()
 	_setup_random_room_weights()
@@ -154,6 +159,7 @@ func _setup_boss_room() -> void:
 			current_room.next_rooms.append(boss_room) #creating the only way from other rooms to boss room
 			
 	boss_room.type = Room.Type.BOSS
+	boss_room.battle_stats = battle_stats_pool.get_random_battle_for_tier(2)
 
 func _setup_random_room_weights() -> void:
 	random_room_type_weights[Room.Type.MONSTER] = MONSTER_ROOM_WEIGHT
@@ -169,6 +175,7 @@ func _setup_room_types() -> void:
 	for room:Room in map_data[0]:
 		if room.next_rooms.size() >0:
 			room.type = Room.Type.MONSTER
+			room.battle_stats = battle_stats_pool.get_random_battle_for_tier(0)
 	#10th floor is a tresure
 	for room:Room in map_data[FLOORS/2]:
 		if room.next_rooms.size()>0:
@@ -205,7 +212,6 @@ func _set_room_randomly(room_to_set: Room) -> void:
 		var is_blacksmith := type_candidate == Room.Type.BLACKSMITH
 		var has_blacksmith_parent := _room_has_parent_of_type(room_to_set,Room.Type.BLACKSMITH)
 		
-		
 		#checking the flags for randomised type
 		resting_ground_below_middle = is_resting and room_to_set.row < (FLOORS/2)-1
 		consecutive_resting_ground = is_resting and has_resting_parent
@@ -214,6 +220,13 @@ func _set_room_randomly(room_to_set: Room) -> void:
 		resting_ground_below_boss_resting = is_resting and room_to_set.row == (FLOORS-3)
 	#assigning the randomised type to the  room 
 	room_to_set.type = type_candidate
+	
+	if type_candidate == Room.Type.MONSTER:
+		var tier_for_monster_rooms := 0
+		
+		if room_to_set.row >2:
+			tier_for_monster_rooms = 1
+		room_to_set.battle_stats = battle_stats_pool.get_random_battle_for_tier(tier_for_monster_rooms)
 
 func _room_has_parent_of_type(room:Room, type: Room.Type) -> bool:
 	var parents: Array[Room] = []

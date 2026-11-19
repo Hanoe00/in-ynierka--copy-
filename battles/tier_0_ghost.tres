@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleStats" format=3 uid="uid://bht424p12a6le"]
+
+[ext_resource type="PackedScene" uid="uid://c3dp6y1mtbakj" path="res://battles/tier_0_ghost.tscn" id="1_q3w67"]
+[ext_resource type="Script" uid="uid://b6bx3vc2o5ra1" path="res://custom_resources/battle_stats.gd" id="1_tcff2"]
+
+[resource]
+script = ExtResource("1_tcff2")
+weight = 3.0
+gold_reward_min = 40
+gold_reward_max = 66
+enemies = ExtResource("1_q3w67")
+metadata/_custom_type_script = "uid://b6bx3vc2o5ra1"

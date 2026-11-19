@@ -6,7 +6,7 @@ extends Panel
 @onready var mana_label: Label = $ManaLabel
 
 func _ready() -> void:
-	await  get_tree().create_timer(3).timeout
+	
 	char_stats.mana = 3
 
 func _set_char_stats(value:CharacterStats) ->void:

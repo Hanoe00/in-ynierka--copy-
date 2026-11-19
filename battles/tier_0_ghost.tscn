@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c3dp6y1mtbakj"]
+
+[ext_resource type="PackedScene" uid="uid://d33xedhjc84xc" path="res://scenes/enemy/enemy.tscn" id="1_cj8bf"]
+[ext_resource type="Resource" uid="uid://b06eq5bkhnsi7" path="res://enemies/test_enemy/enemy.tres" id="2_xxhqa"]
+
+[node name="Tier0Ghost" type="Node2D" unique_id=2126740135]
+
+[node name="Enemy" parent="." unique_id=48869274 instance=ExtResource("1_cj8bf")]
+position = Vector2(211, 74)
+stats = ExtResource("2_xxhqa")

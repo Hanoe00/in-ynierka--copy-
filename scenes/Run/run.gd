@@ -85,7 +85,7 @@ func _setup_top_bar() ->void:
 func _on_map_exited(room: Room) -> void:
 	match room.type:
 		Room.Type.MONSTER:
-			_change_view(BATTLE_SCENE)
+			_on_battle_room_entered(room)
 		Room.Type.TRESURE:
 			_change_view(TRESURE_SCENE)
 		Room.Type.RESTING_GROUNDS:
@@ -95,7 +95,7 @@ func _on_map_exited(room: Room) -> void:
 		Room.Type.BLACKSMITH:
 			_change_view(BLACKSMITH_SCENE)
 		Room.Type.BOSS:
-			_change_view(BATTLE_SCENE)
+			_on_battle_room_entered(room)
 		_:
 			return
 
@@ -104,5 +104,11 @@ func _on_battle_won() ->void:
 	reward_scene.run_stats = stats
 	reward_scene.character_stats = character
 	
-	reward_scene.add_gold_reward(77)
+	reward_scene.add_gold_reward(map.last_room.battle_stats.roll_gold_reward())
 	reward_scene.add_card_reward()
+
+func _on_battle_room_entered(room:Room) ->void:
+	var battle_scene : Battle = _change_view(BATTLE_SCENE) as Battle
+	battle_scene.char_stats = character
+	battle_scene.battle_stats = room.battle_stats
+	battle_scene.start_battle()

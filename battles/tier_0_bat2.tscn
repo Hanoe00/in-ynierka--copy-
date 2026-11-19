@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dpxd8q3kep0p5"]
+
+[ext_resource type="PackedScene" uid="uid://d33xedhjc84xc" path="res://scenes/enemy/enemy.tscn" id="1_vkd4g"]
+[ext_resource type="Resource" uid="uid://xtlbchr7aec7" path="res://enemies/cus/cus_enemy.tres" id="2_pprem"]
+
+[node name="Tier0Bat2" type="Node2D" unique_id=1542140307]
+
+[node name="Enemy" parent="." unique_id=48869274 instance=ExtResource("1_vkd4g")]
+position = Vector2(178, 66)
+stats = ExtResource("2_pprem")
+
+[node name="Enemy2" parent="." unique_id=670835388 instance=ExtResource("1_vkd4g")]
+position = Vector2(222, 66)
+stats = ExtResource("2_pprem")

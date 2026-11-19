@@ -11,6 +11,7 @@ enum Type {NOT_ASSIGNED, MONSTER, TRESURE, RESTING_GROUNDS, SHOP, BLACKSMITH, BO
 @export var position: Vector2 #position on grid (in matrix)
 @export var next_rooms: Array[Room] #rooms that are connected to current room 
 @export var selected := false #tracker of if room was visited already 
+@export var battle_stats: BattleStats
 
 # temporal consol testing of map generation, display of rooms
 func _to_string() -> String:
