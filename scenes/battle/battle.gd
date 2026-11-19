@@ -17,6 +17,7 @@ func _ready() -> void:
 	Events.player_hand_discarded.connect(enemy_handler.start_turn)
 	Events.player_died.connect(_on_player_died)
 	start_battle(new_stats)
+	battle_ui.initialize_card_pile_ui()
 
 func _on_enemies_child_order_changed() ->void:
 	if enemy_handler.get_child_count() ==0:

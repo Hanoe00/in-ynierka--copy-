@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://7niedvx4wobg"]
 
 [ext_resource type="Script" uid="uid://8gu2xeu27er5" path="res://scenes/battle_reward/battle_reward.gd" id="1_d75l8"]
+[ext_resource type="PackedScene" uid="uid://ciag4e8gv13wn" path="res://art/battle_background.tscn" id="2_dv6k8"]
+[ext_resource type="PackedScene" uid="uid://bqpse3exv8uq3" path="res://scenes/ui/reward_button.tscn" id="3_ut71s"]
+[ext_resource type="Texture2D" uid="uid://db5r4w32tbemi" path="res://art/coins-shop_room.png" id="4_ut71s"]
+[ext_resource type="Texture2D" uid="uid://blxf0870tfo7y" path="res://art/rarity.png" id="5_qe3fx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_52qdk"]
+font_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52qdk"]
+bg_color = Color(0.16470589, 0.03529412, 0.039215688, 0.52156866)
 
 [node name="Battle_Reward" type="Control" unique_id=1706197776]
 layout_mode = 3
@@ -12,7 +22,9 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_d75l8")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1104075284]
+[node name="BattleBackground" parent="." unique_id=1909237662 instance=ExtResource("2_dv6k8")]
+
+[node name="BackgroundDimmer" type="ColorRect" parent="." unique_id=1104075284]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +32,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.15686275, 0.15686275, 0.15686275, 0.58431375)
+color = Color(0.15686275, 0.15686275, 0.15686275, 0.7764706)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2006246420]
 layout_mode = 1
@@ -38,12 +50,41 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1975726217]
 layout_mode = 2
-text = "BATTLE REWARD"
+text = "REWARDS"
+label_settings = SubResource("LabelSettings_52qdk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=434449215]
+[node name="RewardContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1923263227]
+custom_minimum_size = Vector2(110, 80)
 layout_mode = 2
-text = "GO BACK"
+theme_override_styles/panel = SubResource("StyleBoxFlat_52qdk")
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/RewardContainer" unique_id=1788498808]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Rewards" type="VBoxContainer" parent="VBoxContainer/RewardContainer/MarginContainer" unique_id=583942679]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GoldRewardButton" parent="VBoxContainer/RewardContainer/MarginContainer/Rewards" unique_id=618872325 instance=ExtResource("3_ut71s")]
+layout_mode = 2
+reward_icon = ExtResource("4_ut71s")
+reward_text = " 127 gold"
+
+[node name="CardRewardButton2" parent="VBoxContainer/RewardContainer/MarginContainer/Rewards" unique_id=1957257281 instance=ExtResource("3_ut71s")]
+layout_mode = 2
+reward_icon = ExtResource("5_qe3fx")
+reward_text = "add  new  card "
+
+[node name="GoBackButton" type="Button" parent="VBoxContainer" unique_id=434449215]
+custom_minimum_size = Vector2(50, 14)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CONTINUE"
+
+[connection signal="pressed" from="VBoxContainer/GoBackButton" to="." method="_on_go_back_button_pressed"]

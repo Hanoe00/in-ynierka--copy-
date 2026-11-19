@@ -1,6 +1,6 @@
 [gd_resource type="Resource" format=3 uid="uid://cisxpqsxcpen3"]
 
-[ext_resource type="Texture2D" uid="uid://db5r4w32tbemi" path="res://art/coins-shop_room.png" id="1_x22fl"]
+[ext_resource type="Texture2D" uid="uid://c4ntuhj2ow4lr" path="res://art/tile_0106.png" id="1_x22fl"]
 [ext_resource type="Script" uid="uid://b3fbh3f4i4puu" path="res://characters/warrior/cards/warrior_slash.gd" id="2_x22fl"]
 
 [resource]

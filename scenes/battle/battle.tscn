@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b4urlwm5hxni6"]
 
-[ext_resource type="Texture2D" uid="uid://dlf357l8w873d" path="res://art/Bez tytułu.png" id="1_ffvsa"]
 [ext_resource type="Script" uid="uid://orld8uxrjel3" path="res://scenes/battle/battle.gd" id="1_kd6yx"]
 [ext_resource type="Script" uid="uid://ys7ieisgyrgx" path="res://scenes/ui/hand.gd" id="2_xd4uy"]
+[ext_resource type="PackedScene" uid="uid://ciag4e8gv13wn" path="res://art/battle_background.tscn" id="3_6ofp8"]
 [ext_resource type="PackedScene" uid="uid://d33xedhjc84xc" path="res://scenes/enemy/enemy.tscn" id="3_oiw7q"]
 [ext_resource type="PackedScene" uid="uid://cn7y06hymr35" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_pll4o"]
 [ext_resource type="PackedScene" uid="uid://cawiyb76yagyw" path="res://scenes/player/player.tscn" id="4_fisqk"]
@@ -16,7 +16,10 @@
 [ext_resource type="PackedScene" uid="uid://yy00qj8qxq6f" path="res://scenes/ui/mana_ui.tscn" id="12_mxe8n"]
 [ext_resource type="Theme" uid="uid://b33dsfpy1on7u" path="res://main_theme.tres" id="13_icoan"]
 [ext_resource type="Script" uid="uid://cr41jjme12k0e" path="res://scenes/ui/red_flash.gd" id="15_t1kk3"]
+[ext_resource type="PackedScene" uid="uid://fw0msaygccku" path="res://scenes/ui/card_pile_opener.tscn" id="16_mvulk"]
 [ext_resource type="PackedScene" uid="uid://b6235cw18wyem" path="res://scenes/ui/battle_over_panel.tscn" id="16_n6gaa"]
+[ext_resource type="Texture2D" uid="uid://biipkrwbeamt8" path="res://art/discard.png" id="17_fe4ja"]
+[ext_resource type="PackedScene" uid="uid://dsofv278si2y0" path="res://scenes/ui/card_pile_view.tscn" id="20_sgdsx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
 size = Vector2(256, 100)
@@ -26,12 +29,8 @@ script = ExtResource("1_kd6yx")
 char_stats = ExtResource("5_mxe8n")
 metadata/_edit_lock_ = true
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1867731386]
-modulate = Color(0.796243, 0.796243, 0.796243, 1)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("1_ffvsa")
-centered = false
-metadata/_edit_lock_ = true
+[node name="BattleBackground" parent="." unique_id=1909237662 instance=ExtResource("3_6ofp8")]
+z_index = -1
 
 [node name="CardDropArea" type="Area2D" parent="." unique_id=281791011]
 collision_layer = 2
@@ -42,8 +41,7 @@ shape = SubResource("RectangleShape2D_52qdk")
 debug_color = Color(0, 0.6, 0.69803923, 0.29411766)
 
 [node name="Player" parent="." unique_id=134764940 instance=ExtResource("4_fisqk")]
-position = Vector2(89, 63)
-scale = Vector2(1.1, 1.1)
+position = Vector2(60, 63)
 stats = ExtResource("5_mxe8n")
 
 [node name="CardTargetSelector" parent="." unique_id=1788698062 instance=ExtResource("3_pll4o")]
@@ -85,6 +83,8 @@ alignment = 1
 script = ExtResource("2_xd4uy")
 
 [node name="ManaUI" parent="BattleUI" unique_id=1733236771 instance=ExtResource("12_mxe8n")]
+offset_top = -41.0
+offset_bottom = -23.0
 char_stats = ExtResource("5_mxe8n")
 
 [node name="Tooltip" parent="BattleUI" unique_id=690701152 instance=ExtResource("12_icoan")]
@@ -99,13 +99,57 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -51.0
-offset_top = -20.0
+offset_top = -37.0
 offset_right = -6.0
-offset_bottom = -6.0
+offset_bottom = -23.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_icoan")
 text = "End Turn"
+
+[node name="DrawPileButton" parent="BattleUI" unique_id=2017666025 node_paths=PackedStringArray("counter") instance=ExtResource("16_mvulk")]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -19.0
+offset_right = 24.0
+offset_bottom = -3.0
+grow_vertical = 0
+counter = NodePath("Counter")
+
+[node name="Counter" type="Label" parent="BattleUI/DrawPileButton" unique_id=1012024011]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 11.0
+offset_right = 8.0
+offset_bottom = 18.0
+text = "99"
+
+[node name="DisacrdPileButton" parent="BattleUI" unique_id=1596332597 node_paths=PackedStringArray("counter") instance=ExtResource("16_mvulk")]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = -19.0
+offset_right = -12.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("17_fe4ja")
+counter = NodePath("Counter")
+
+[node name="Counter" type="Label" parent="BattleUI/DisacrdPileButton" unique_id=1658291947]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 16.0
+offset_bottom = 18.0
+text = "99"
 
 [node name="RedFlash" type="CanvasLayer" parent="." unique_id=1122366782]
 layer = 2
@@ -128,4 +172,15 @@ one_shot = true
 layer = 2
 
 [node name="BattleOverPanel" parent="BattleOverLayer" unique_id=1767132846 instance=ExtResource("16_n6gaa")]
+visible = false
+
+[node name="CardPileViews" type="CanvasLayer" parent="." unique_id=1084520840]
+layer = 4
+
+[node name="DrawPileView" parent="CardPileViews" unique_id=682155069 instance=ExtResource("20_sgdsx")]
+unique_name_in_owner = true
+visible = false
+
+[node name="DiscardPileView" parent="CardPileViews" unique_id=416600048 instance=ExtResource("20_sgdsx")]
+unique_name_in_owner = true
 visible = false

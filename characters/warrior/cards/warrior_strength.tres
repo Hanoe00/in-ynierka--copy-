@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://busjgc331cal8"]
+
+[ext_resource type="Texture2D" uid="uid://k54g1ewjrnt0" path="res://art/tile_0128.png" id="1_lapsp"]
+[ext_resource type="Script" uid="uid://bgo260kwqpa7v" path="res://characters/warrior/cards/warrior_strength.gd" id="2_bunxl"]
+
+[resource]
+script = ExtResource("2_bunxl")
+id = "warrior_strength"
+type = 2
+rarity = 2
+cost = 3
+icon = ExtResource("1_lapsp")
+tooltip_text = "[center]At  the  start  of  your  turn,  gain 2 [color='ffdf00']Muscle[/color].[/center]"
+metadata/_custom_type_script = "uid://bxjrcgg8xa84e"

@@ -2,7 +2,6 @@ class_name Run
 extends Node
 
 const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
-const MAP_SCENE := preload("res://scenes/map/map_test.tscn")
 const BATTLE_REWARD_SCENE := preload("res://scenes/battle_reward/battle_reward.tscn")
 const RESTING_GROUNDS_SCENE := preload("res://scenes/resting_grounds/resting_grounds.tscn")
 const SHOP_SCENE := preload("res://scenes/shop/shop.tscn")
@@ -12,6 +11,7 @@ const TRESURE_SCENE := preload("res://scenes/tresure_room/tresure_room.tscn")
 @export var run_startup : RunStartup
 
 @onready var current_view: Node = $CurrentView
+@onready var gold_ui: GoldUI = %GoldUI
 @onready var tresure: Button = %Tresure
 @onready var shop: Button = %Shop
 @onready var blacksmith: Button = %blacksmith
@@ -19,7 +19,11 @@ const TRESURE_SCENE := preload("res://scenes/tresure_room/tresure_room.tscn")
 @onready var battle_reward: Button = %battleReward
 @onready var battle: Button = %battle
 @onready var map_button: Button = %MapButton
+@onready var deck_button: CardPileOpener = %DeckButton
+@onready var deck_view: CardPileView = %DeckView
+@onready var map: Map = $Map
 
+var stats: RunStats
 var character : CharacterStats
 
 func _ready() -> void:
@@ -34,33 +38,71 @@ func _ready() -> void:
 			pass
 
 func _start_run() ->void:
+	stats = RunStats.new()
 	_setup_event_conections()
-	#generate map
+	_setup_top_bar()
+	map.generate_new_map()
+	map.unlock_floor(0)
 
-func _change_view(scene:PackedScene) ->void:
+func _change_view(scene:PackedScene) ->Node:
 	if current_view.get_child_count() >0:
 		current_view.get_child(0).queue_free()
 	get_tree().paused = false
 	var new_view := scene.instantiate()
 	current_view.add_child(new_view)
+	map.hide_map()
+	return new_view
+
+func _show_map() ->void:
+	if current_view.get_child_count() >0:
+		current_view.get_child(0).queue_free()
+	map.show_map()
+	map.unlock_next_rooms()
 
 func _setup_event_conections() ->void:
-	Events.battle_won.connect(_change_view.bind(BATTLE_REWARD_SCENE))
-	Events.battle_reward_exited.connect(_change_view.bind(MAP_SCENE))
-	Events.resting_grounds_exited.connect(_change_view.bind(MAP_SCENE))
+	Events.battle_won.connect(_on_battle_won)
+	Events.battle_reward_exited.connect(_show_map)
+	Events.resting_grounds_exited.connect(_show_map)
 	Events.map_exited.connect(_on_map_exited)
-	Events.shop_exited.connect(_change_view.bind(MAP_SCENE))
-	Events.tresure_room_exited.connect(_change_view.bind(MAP_SCENE))
-	Events.blacksmith_exited.connect(_change_view.bind(MAP_SCENE))
+	Events.shop_exited.connect(_show_map)
+	Events.tresure_room_exited.connect(_show_map)
+	Events.blacksmith_exited.connect(_show_map)
 	
 	battle.pressed.connect(_change_view.bind(BATTLE_SCENE))
 	battle_reward.pressed.connect(_change_view.bind(BATTLE_REWARD_SCENE))
-	map_button.pressed.connect(_change_view.bind(MAP_SCENE))
+	map_button.pressed.connect(_show_map)
 	resting_grounds.pressed.connect(_change_view.bind(RESTING_GROUNDS_SCENE))
-	map_button.pressed.connect(_change_view.bind(MAP_SCENE))
 	blacksmith.pressed.connect(_change_view.bind(BLACKSMITH_SCENE))
 	shop.pressed.connect(_change_view.bind(SHOP_SCENE))
 	tresure.pressed.connect(_change_view.bind(TRESURE_SCENE))
 
-func _on_map_exited() ->void:
-	pass
+func _setup_top_bar() ->void:
+	gold_ui.run_stats = stats
+	deck_button.card_pile = character.deck
+	deck_view.card_pile = character.deck
+	deck_button.pressed.connect(deck_view.show_current_view.bind("Deck"))
+
+func _on_map_exited(room: Room) -> void:
+	match room.type:
+		Room.Type.MONSTER:
+			_change_view(BATTLE_SCENE)
+		Room.Type.TRESURE:
+			_change_view(TRESURE_SCENE)
+		Room.Type.RESTING_GROUNDS:
+			_change_view(RESTING_GROUNDS_SCENE)
+		Room.Type.SHOP:
+			_change_view(SHOP_SCENE)
+		Room.Type.BLACKSMITH:
+			_change_view(BLACKSMITH_SCENE)
+		Room.Type.BOSS:
+			_change_view(BATTLE_SCENE)
+		_:
+			return
+
+func _on_battle_won() ->void:
+	var reward_scene := _change_view(BATTLE_REWARD_SCENE) as BattleReward
+	reward_scene.run_stats = stats
+	reward_scene.character_stats = character
+	
+	reward_scene.add_gold_reward(77)
+	reward_scene.add_card_reward()

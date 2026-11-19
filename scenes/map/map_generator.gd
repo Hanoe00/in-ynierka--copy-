@@ -13,12 +13,12 @@ const SHOP_ROOM_WEIGHT := 2.5
 const RESTING_GROUNDS_ROOM_WEIGHT := 4.0
 const BLACKSMITH_ROOM_WEIGHT := 2
 const TRESURE_ROOM_WEIGHT := 2
-const ELITE_ROOM_WEIGHT := 4
+#const ELITE_ROOM_WEIGHT := 4
 # dictiornary for teh code for each room where const weights gonna be added
 var random_room_type_weights ={
 	Room.Type.MONSTER: 0.0,
 	Room.Type.RESTING_GROUNDS: 0.0,
-	Room.Type.ELITE: 0.0,
+	#Room.Type.ELITE: 0.0,
 	Room.Type.SHOP: 0.0,
 	Room.Type.BLACKSMITH: 0.0,
 	Room.Type.TRESURE: 0.0,
@@ -158,9 +158,9 @@ func _setup_boss_room() -> void:
 func _setup_random_room_weights() -> void:
 	random_room_type_weights[Room.Type.MONSTER] = MONSTER_ROOM_WEIGHT
 	random_room_type_weights[Room.Type.RESTING_GROUNDS] = MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT
-	random_room_type_weights[Room.Type.ELITE] =  MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT + ELITE_ROOM_WEIGHT
-	random_room_type_weights[Room.Type.SHOP] = MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT + ELITE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT
-	random_room_type_weights[Room.Type.BLACKSMITH] = MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT + ELITE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT + BLACKSMITH_ROOM_WEIGHT
+	#random_room_type_weights[Room.Type.ELITE] =  MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT + ELITE_ROOM_WEIGHT
+	random_room_type_weights[Room.Type.SHOP] = MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT  + SHOP_ROOM_WEIGHT
+	random_room_type_weights[Room.Type.BLACKSMITH] = MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT + SHOP_ROOM_WEIGHT + BLACKSMITH_ROOM_WEIGHT
 	
 	random_room_type_total_weight = random_room_type_weights[Room.Type.BLACKSMITH]
 

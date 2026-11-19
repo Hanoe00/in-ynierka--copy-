@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d33xedhjc84xc"]
 
 [ext_resource type="Script" uid="uid://cj5tocv7fswnl" path="res://scenes/enemy/enemy.gd" id="1_tjssy"]
-[ext_resource type="Texture2D" uid="uid://np2u4x7rs0f3" path="res://art/strzałka.png" id="2_40wdo"]
 [ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="2_gl05p"]
+[ext_resource type="Texture2D" uid="uid://b07w88i8xufye" path="res://art/arrow.png" id="3_gl05p"]
 [ext_resource type="PackedScene" uid="uid://ck5apngrqv0yb" path="res://scenes/ui/stats_ui.tscn" id="3_tjssy"]
 [ext_resource type="PackedScene" uid="uid://cwrgje1as61ir" path="res://scenes/ui/intetnt_ui.tscn" id="5_gl05p"]
 
@@ -21,9 +21,8 @@ shape = SubResource("RectangleShape2D_chwvg")
 [node name="arrow" type="Sprite2D" parent="." unique_id=1868509874]
 visible = false
 position = Vector2(20, 1.4210856e-13)
-rotation = -3.1415927
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("2_40wdo")
+rotation = -1.5707964
+texture = ExtResource("3_gl05p")
 
 [node name="StatsUI" parent="." unique_id=1323891496 instance=ExtResource("3_tjssy")]
 offset_left = -22.0

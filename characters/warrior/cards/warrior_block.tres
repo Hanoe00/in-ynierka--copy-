@@ -1,6 +1,6 @@
 [gd_resource type="Resource" format=3 uid="uid://douwkph0wpjsk"]
 
-[ext_resource type="Texture2D" uid="uid://ocaidf2yh4wk" path="res://art/anvil-blacksmith_room.png" id="1_5nea4"]
+[ext_resource type="Texture2D" uid="uid://c8hskx545ofye" path="res://art/tile_0102.png" id="1_5nea4"]
 [ext_resource type="Script" uid="uid://bttou4qcgms3y" path="res://characters/warrior/cards/warrior_block.gd" id="2_5nea4"]
 
 [resource]

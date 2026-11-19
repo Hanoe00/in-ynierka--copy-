@@ -1,6 +1,6 @@
 [gd_resource type="Resource" format=3 uid="uid://brvwubbmlu2a4"]
 
-[ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="1_ungqh"]
+[ext_resource type="Texture2D" uid="uid://vwxh6fvs0smr" path="res://art/tile_0104.png" id="1_ungqh"]
 [ext_resource type="Script" uid="uid://c75vbe2ar2gbx" path="res://characters/warrior/cards/warrior_axe_attack.gd" id="2_ungqh"]
 
 [resource]

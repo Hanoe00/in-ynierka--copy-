@@ -7,7 +7,7 @@ const ICONS := {
 	Room.Type.NOT_ASSIGNED: [null,Vector2.ONE],
 	Room.Type.MONSTER: [preload("res://art/skull-monster_room.png"),Vector2(0.8,0.8)],
 	Room.Type.TRESURE: [preload("res://art/tresure-tresure_room.png"),Vector2(0.8,0.8)],
-	Room.Type.ELITE: [preload("res://art/swords-elite_room.png"),Vector2(0.8,0.8)],
+	#Room.Type.ELITE: [preload("res://art/swords-elite_room.png"),Vector2(0.8,0.8)],
 	Room.Type.BLACKSMITH: [preload("res://art/anvil-blacksmith_room.png"),Vector2(0.7,0.7)],
 	Room.Type.SHOP: [preload("res://art/coins-shop_room.png"),Vector2(0.9,0.9)],
 	Room.Type.RESTING_GROUNDS: [preload("res://art/hotspring_restinggrounds_room.png"),Vector2(0.7,0.7)],

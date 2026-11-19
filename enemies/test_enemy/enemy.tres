@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bkyfdqeraay1l" path="res://enemies/test_enemy/t_enemy_ai.tscn" id="1_68w57"]
 [ext_resource type="Script" uid="uid://dajul8h365nfl" path="res://custom_resources/enemy_stats.gd" id="1_jg1cr"]
-[ext_resource type="Texture2D" uid="uid://12rsub8hyhej" path="res://art/tresure-tresure_room.png" id="2_68w57"]
+[ext_resource type="Texture2D" uid="uid://c3p2nqs32ug4g" path="res://art/tile_0108.png" id="2_68w57"]
 
 [resource]
 script = ExtResource("1_jg1cr")

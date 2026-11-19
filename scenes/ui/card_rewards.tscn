@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://hnadijvtqqer"]
+
+[ext_resource type="Script" uid="uid://4fxwsihxlugd" path="res://scenes/ui/card_rewards.gd" id="1_chmpv"]
+[ext_resource type="PackedScene" uid="uid://ds1sg0cpcmly8" path="res://scenes/ui/card_menu_ui.tscn" id="1_mywnl"]
+[ext_resource type="PackedScene" uid="uid://bhht34fspoit4" path="res://scenes/ui/card_tooltip_popup.tscn" id="2_chmpv"]
+[ext_resource type="Script" uid="uid://bxjrcgg8xa84e" path="res://custom_resources/card.gd" id="2_rssxt"]
+[ext_resource type="Resource" uid="uid://tmd0n36or3um" path="res://characters/warrior/cards/warrior_big_slam.tres" id="3_gx0x2"]
+[ext_resource type="Resource" uid="uid://cisxpqsxcpen3" path="res://characters/warrior/cards/warrior_slash.tres" id="4_14wmn"]
+[ext_resource type="Resource" uid="uid://busjgc331cal8" path="res://characters/warrior/cards/warrior_strength.tres" id="5_27adq"]
+
+[node name="CardRewards" type="ColorRect" unique_id=271730358]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.50980395)
+script = ExtResource("1_chmpv")
+rewards = Array[ExtResource("2_rssxt")]([ExtResource("3_gx0x2"), ExtResource("4_14wmn"), ExtResource("5_27adq")])
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1640636792]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Cards" type="HBoxContainer" parent="VBoxContainer" unique_id=448886170]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CardMenuUI" parent="VBoxContainer/Cards" unique_id=889920397 instance=ExtResource("1_mywnl")]
+layout_mode = 2
+
+[node name="CardMenuUI2" parent="VBoxContainer/Cards" unique_id=1958442319 instance=ExtResource("1_mywnl")]
+layout_mode = 2
+
+[node name="CardMenuUI3" parent="VBoxContainer/Cards" unique_id=154536077 instance=ExtResource("1_mywnl")]
+layout_mode = 2
+
+[node name="SkipCardButton" type="Button" parent="VBoxContainer" unique_id=302571240]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 14)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SKIP"
+
+[node name="CardTooltipPopup" parent="." unique_id=953156806 instance=ExtResource("2_chmpv")]
+visible = false
+layout_mode = 1
+background_color = Color(0.34117648, 0.02745098, 0, 0.54901963)
+
+[node name="TakeButton" type="Button" parent="CardTooltipPopup" unique_id=511581492]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -30.0
+offset_right = 25.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "TAKE"

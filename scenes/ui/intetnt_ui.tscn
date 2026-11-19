@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cwrgje1as61ir"]
 
 [ext_resource type="Script" uid="uid://cfrlrhmgwn10w" path="res://scenes/ui/intetnt_ui.gd" id="1_dlaxc"]
-[ext_resource type="Texture2D" uid="uid://ocaidf2yh4wk" path="res://art/anvil-blacksmith_room.png" id="1_hjkgw"]
+[ext_resource type="Texture2D" uid="uid://c8hskx545ofye" path="res://art/tile_0102.png" id="2_dlaxc"]
 
 [node name="IntetntUI" type="HBoxContainer" unique_id=546293232]
 anchors_preset = 5
@@ -18,7 +18,7 @@ script = ExtResource("1_dlaxc")
 [node name="Icon" type="TextureRect" parent="." unique_id=644106093]
 custom_minimum_size = Vector2(14, 14)
 layout_mode = 2
-texture = ExtResource("1_hjkgw")
+texture = ExtResource("2_dlaxc")
 expand_mode = 1
 stretch_mode = 5
 

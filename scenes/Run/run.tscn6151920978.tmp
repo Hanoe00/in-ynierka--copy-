@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c3fwt7hnw701x"]
+
+[ext_resource type="Script" uid="uid://ej2g5yfyh0fq" path="res://scenes/Run/run.gd" id="1_biywv"]
+[ext_resource type="PackedScene" uid="uid://coivctmu6ujuk" path="res://scenes/map/map_test.tscn" id="1_jl8lb"]
+[ext_resource type="Resource" uid="uid://dbvv2nfx2p5dw" path="res://scenes/Run/run_startup.tres" id="2_4m5yt"]
+[ext_resource type="PackedScene" uid="uid://fw0msaygccku" path="res://scenes/ui/card_pile_opener.tscn" id="4_w4jsb"]
+[ext_resource type="Texture2D" uid="uid://6d8uvumpqfb0" path="res://art/deck.png" id="5_68kdb"]
+[ext_resource type="PackedScene" uid="uid://dsofv278si2y0" path="res://scenes/ui/card_pile_view.tscn" id="6_psd1i"]
+
+[node name="Run" type="Node" unique_id=113513913]
+script = ExtResource("1_biywv")
+run_startup = ExtResource("2_4m5yt")
+
+[node name="MapTest" parent="." unique_id=1706197776 instance=ExtResource("1_jl8lb")]
+
+[node name="CurrentView" type="Node" parent="." unique_id=194395725]
+
+[node name="DebugButtons" type="VBoxContainer" parent="." unique_id=1008348883]
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+alignment = 1
+
+[node name="MapButton" type="Button" parent="DebugButtons" unique_id=746740199]
+unique_name_in_owner = true
+layout_mode = 2
+text = "map"
+
+[node name="Tresure" type="Button" parent="DebugButtons" unique_id=1529885642]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TRESURE"
+
+[node name="Shop" type="Button" parent="DebugButtons" unique_id=1578039295]
+unique_name_in_owner = true
+layout_mode = 2
+text = "shop"
+
+[node name="blacksmith" type="Button" parent="DebugButtons" unique_id=1436070141]
+unique_name_in_owner = true
+layout_mode = 2
+text = "blacksmith"
+
+[node name="restingGrounds" type="Button" parent="DebugButtons" unique_id=1009583446]
+unique_name_in_owner = true
+layout_mode = 2
+text = "resting grounds"
+
+[node name="battleReward" type="Button" parent="DebugButtons" unique_id=1466740801]
+unique_name_in_owner = true
+layout_mode = 2
+text = "reward"
+
+[node name="battle" type="Button" parent="DebugButtons" unique_id=998000499]
+unique_name_in_owner = true
+layout_mode = 2
+text = "battle
+"
+
+[node name="TopBar" type="CanvasLayer" parent="." unique_id=133340271]
+layer = 3
+
+[node name="Background" type="ColorRect" parent="TopBar" unique_id=1549303531]
+custom_minimum_size = Vector2(0, 15)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="BarItems" type="HBoxContainer" parent="TopBar" unique_id=880268577]
+custom_minimum_size = Vector2(0, 15)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="PlaceHolder" type="Control" parent="TopBar/BarItems" unique_id=13780920]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeckButton" parent="TopBar/BarItems" unique_id=2017666025 node_paths=PackedStringArray("counter") instance=ExtResource("4_w4jsb")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture_normal = ExtResource("5_68kdb")
+counter = NodePath("Counter")
+
+[node name="Counter" type="Label" parent="TopBar/BarItems/DeckButton" unique_id=1404621790]
+layout_mode = 0
+offset_left = -2.0
+offset_right = 5.0
+offset_bottom = 7.0
+text = "99"
+
+[node name="DeckView" parent="TopBar" unique_id=682155069 instance=ExtResource("6_psd1i")]
+unique_name_in_owner = true
+visible = false
