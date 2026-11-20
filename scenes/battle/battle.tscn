@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://b6235cw18wyem" path="res://scenes/ui/battle_over_panel.tscn" id="16_n6gaa"]
 [ext_resource type="Texture2D" uid="uid://biipkrwbeamt8" path="res://art/discard.png" id="17_fe4ja"]
 [ext_resource type="PackedScene" uid="uid://dsofv278si2y0" path="res://scenes/ui/card_pile_view.tscn" id="20_sgdsx"]
+[ext_resource type="PackedScene" uid="uid://78tmjmpwoe24" path="res://scenes/ui/status_view.tscn" id="21_sgdsx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
 size = Vector2(256, 100)
@@ -69,7 +70,7 @@ hand = NodePath("../BattleUI/Hand")
 [node name="BattleUI" type="CanvasLayer" parent="." unique_id=410051586 groups=["ui_layer"]]
 script = ExtResource("7_icoan")
 
-[node name="Hand" type="HBoxContainer" parent="BattleUI" unique_id=1118976516]
+[node name="Hand" type="HBoxContainer" parent="BattleUI" unique_id=1118976516 node_paths=PackedStringArray("player")]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -82,6 +83,7 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 script = ExtResource("2_xd4uy")
+player = NodePath("../../Player")
 
 [node name="ManaUI" parent="BattleUI" unique_id=1733236771 instance=ExtResource("12_mxe8n")]
 offset_top = -41.0
@@ -184,4 +186,10 @@ visible = false
 
 [node name="DiscardPileView" parent="CardPileViews" unique_id=416600048 instance=ExtResource("20_sgdsx")]
 unique_name_in_owner = true
+visible = false
+
+[node name="StatusViewLayer" type="CanvasLayer" parent="." unique_id=112879035]
+layer = 4
+
+[node name="StatusView" parent="StatusViewLayer" unique_id=1726534250 instance=ExtResource("21_sgdsx")]
 visible = false

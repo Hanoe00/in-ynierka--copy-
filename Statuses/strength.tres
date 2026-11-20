@@ -7,4 +7,5 @@
 script = ExtResource("2_2yq1f")
 id = "strength"
 icon = ExtResource("1_2yq1f")
+tooltip = "Strenght:  Gain  2   muscle  each  turn."
 metadata/_custom_type_script = "uid://g23uttf4t7s1"

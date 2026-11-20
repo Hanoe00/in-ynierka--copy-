@@ -10,4 +10,5 @@ type = 2
 stack_type = 1
 stacks = 2
 icon = ExtResource("1_lbjis")
+tooltip = "Muscle:  attack  deal  %s  more  damage."
 metadata/_custom_type_script = "uid://g23uttf4t7s1"

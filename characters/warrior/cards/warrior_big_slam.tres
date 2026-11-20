@@ -11,5 +11,5 @@ target = 1
 cost = 2
 exhusts = true
 icon = ExtResource("1_e0o0q")
-tooltip_text = "[center]Deal[color='ff0000']10[/color] damage and apply 2[color='ffdf00']Exposed[/color].[/center]"
+tooltip_text = "[center]Deal[color='ff0000']%s[/color] damage and apply 2[color='ffdf00']Exposed[/color].[/center]"
 metadata/_custom_type_script = "uid://bxjrcgg8xa84e"

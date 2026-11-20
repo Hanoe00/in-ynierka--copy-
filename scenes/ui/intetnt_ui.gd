@@ -2,7 +2,7 @@ class_name IntetntUI
 extends HBoxContainer
 
 @onready var icon: TextureRect = $Icon
-@onready var number: Label = $Number
+@onready var text: Label = $Text
 
 func update_intetnt(intent: Intent) ->void:
 	if not intent:
@@ -10,6 +10,6 @@ func update_intetnt(intent: Intent) ->void:
 		return
 	icon.texture = intent.icon
 	icon.visible = icon.texture != null
-	number.text = str(intent.number)
-	number.visible = intent.number.length() >0
+	text.text = str(intent.current_text)
+	text.visible = intent.current_text.length() >0
 	show()

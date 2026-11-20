@@ -7,6 +7,7 @@ const BASE_STYLE :=preload("uid://ck083e8ky2wnm")
 const DRAG_STYLE :=preload("uid://dp41peutbjndv")
 const HOVER_STYLE :=preload("uid://c1p6xwqropscd")
 
+@export var player_modifiers : ModifierHandler
 @export var card:Card:set = _set_card
 @export var char_stats:CharacterStats :set = _set_char_stats
 
@@ -41,7 +42,7 @@ func animate_to_position(new_position: Vector2, duration:float) -> void:
 func play() -> void:
 	if not card:
 		return
-	card.play(targets,char_stats)
+	card.play(targets,char_stats, player_modifiers)
 	
 	# Ensure input locks and disabled states clear on other cards
 	Events.card_drag_ended.emit(self)
@@ -97,3 +98,13 @@ func _on_card_drag_or_aiming_ended(_card:CardUI) ->void:
 
 func _on_char_stats_changed() ->void:
 	playable = char_stats.can_play_card(card)
+
+func get_active_enemy_modifiers() ->ModifierHandler:
+	if targets.is_empty() or targets.size() >1 or not targets[0] is Enemy:
+		return null
+	return targets[0].modifier_handler
+
+func request_tooltip()-> void:
+	var enemy_modifiers := get_active_enemy_modifiers()
+	var updated_tooltip := card.get_updated_tooltip(player_modifiers,enemy_modifiers)
+	Events.card_tooltip_requested.emit(card.icon, updated_tooltip)

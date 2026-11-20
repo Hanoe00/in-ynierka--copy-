@@ -22,7 +22,7 @@ texture = ExtResource("2_dlaxc")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Number" type="Label" parent="." unique_id=1455935293]
+[node name="Text" type="Label" parent="." unique_id=1455935293]
 layout_mode = 2
 size_flags_vertical = 1
 text = "7"

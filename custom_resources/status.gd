@@ -22,6 +22,9 @@ enum StackType{NONE, INTENSITY, DURATION}
 func initialize_status(_target:Node) ->void:
 	pass
 
+func get_tooltip()->String:
+	return tooltip
+
 func apply_status(_target: Node) ->void:
 	status_applied.emit(self)
 

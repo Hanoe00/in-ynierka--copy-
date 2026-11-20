@@ -11,14 +11,14 @@ const WHITE_SPRITE_MATERIAL :=preload("res://art/white_sprite.tres")
 @onready var stats_ui: StatsUI = $StatsUI 
 @onready var intetnt_ui: IntetntUI = $IntetntUI 
 @onready var status_handler: StatusHnadler = $StatusHandler
+@onready var modifier_handler: ModifierHandler = $ModifierHandler
 
 var enemy_action_picker : EnemyActionPicker
 var current_action: EnemyAction : set = set_current_action
 
 func set_current_action(value: EnemyAction) ->void:
 	current_action = value
-	if current_action:
-		intetnt_ui.update_intetnt(current_action.intent)
+	update_intent()
 
 func set_enemy_stats(value:EnemyStats) ->void:
 	stats = value.create_instance()
@@ -47,6 +47,11 @@ func update_enemy() ->void:
 	setup_ai()
 	update_stats()
 
+func update_intent() ->void:
+	if current_action:
+		current_action.update_intent_text()
+		intetnt_ui.update_intetnt(current_action.intent)
+
 func update_action() ->void:
 	if not enemy_action_picker:
 		return
@@ -66,13 +71,14 @@ func do_turn() ->void:
 		return
 	current_action.perform_action()
 
-func take_damage(damage:int) -> void:
+func take_damage(damage:int, which_modifier:Modifier.Type) -> void:
 	if stats.health <= 0:
 		return
 	sprite_2d.material = WHITE_SPRITE_MATERIAL
+	var modifier_damage := modifier_handler.get_modified_value(damage, which_modifier)
 	var tween := create_tween()
 	tween.tween_callback(Shaker.shake.bind(self,16,0.15))
-	tween.tween_callback(stats.take_damage.bind(damage))
+	tween.tween_callback(stats.take_damage.bind(modifier_damage))
 	tween.tween_interval(0.17)
 	tween.finished.connect(func():
 		sprite_2d.material = null

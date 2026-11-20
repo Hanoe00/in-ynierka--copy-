@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cajqxhb4ho802"]
+
+[ext_resource type="Script" uid="uid://d4crj6gwmqofy" path="res://scenes/modifyer_handler/modifier.gd" id="1_fidcx"]
+
+[node name="Modifier" type="Node" unique_id=583609420]
+script = ExtResource("1_fidcx")

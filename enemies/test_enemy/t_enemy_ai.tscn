@@ -10,19 +10,19 @@
 
 [sub_resource type="Resource" id="Resource_kd6yx"]
 script = ExtResource("4_nfa2t")
-number = "7"
+base_text = "%s"
 icon = ExtResource("3_r8wad")
 metadata/_custom_type_script = "uid://5m37urf6r44u"
 
 [sub_resource type="Resource" id="Resource_t1kk3"]
 script = ExtResource("4_nfa2t")
-number = "6"
+base_text = "6"
 icon = ExtResource("6_nfa2t")
 metadata/_custom_type_script = "uid://5m37urf6r44u"
 
 [sub_resource type="Resource" id="Resource_n6gaa"]
 script = ExtResource("4_nfa2t")
-number = "15"
+base_text = "15"
 icon = ExtResource("6_nfa2t")
 metadata/_custom_type_script = "uid://5m37urf6r44u"
 

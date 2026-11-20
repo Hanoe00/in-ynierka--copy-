@@ -6,6 +6,7 @@
 [node name="StatusUI" type="Control" unique_id=806117210]
 layout_mode = 3
 anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1_64b5b")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=740166083]

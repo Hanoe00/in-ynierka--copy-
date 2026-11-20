@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dtxg5k31r0px0"]
+
+[ext_resource type="Script" uid="uid://dxshuqybodast" path="res://scenes/ui/status_tooltip.gd" id="1_5okso"]
+[ext_resource type="Texture2D" uid="uid://b6mkrk2471o2t" path="res://art/fa609.png" id="1_j4lfu"]
+
+[node name="StatusTooltip" type="HBoxContainer" unique_id=312430273]
+custom_minimum_size = Vector2(150, 0)
+offset_right = 150.0
+offset_bottom = 17.0
+theme_override_constants/separation = 0
+script = ExtResource("1_5okso")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=393554791]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("1_j4lfu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=124531106]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Muscle:  attack  deal  %s  more  damage."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

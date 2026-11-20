@@ -5,7 +5,7 @@ extends Card
 
 const STREANGHT_STATUS := preload("res://Statuses/strength.tres")
 
-func apply_effects(targets:Array[Node]) ->void:
+func apply_effects(targets:Array[Node],_modifiers:ModifierHandler) ->void:
 	var status_effect :=StatusEffect.new()
 	var strenght := STREANGHT_STATUS.duplicate()
 	status_effect.status = strenght

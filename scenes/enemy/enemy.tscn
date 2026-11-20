@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://ck5apngrqv0yb" path="res://scenes/ui/stats_ui.tscn" id="3_tjssy"]
 [ext_resource type="PackedScene" uid="uid://cwrgje1as61ir" path="res://scenes/ui/intetnt_ui.tscn" id="5_gl05p"]
 [ext_resource type="PackedScene" uid="uid://bhqfnyc0o30dn" path="res://scenes/StatusHandler/status_handler.tscn" id="6_nbhyu"]
+[ext_resource type="PackedScene" uid="uid://d2uyx85dgwbld" path="res://scenes/modifyer_handler/modifier_handler.tscn" id="7_13gj6"]
+[ext_resource type="PackedScene" uid="uid://cajqxhb4ho802" path="res://scenes/modifyer_handler/modifier.tscn" id="8_4efjx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chwvg"]
 
@@ -42,6 +44,13 @@ offset_right = -31.0
 offset_bottom = 19.0
 theme_override_constants/h_separation = 3
 status_owner = NodePath("..")
+
+[node name="ModifierHandler" parent="." unique_id=911264137 instance=ExtResource("7_13gj6")]
+
+[node name="ModifierDMGDealt" parent="ModifierHandler" unique_id=583609420 instance=ExtResource("8_4efjx")]
+
+[node name="ModifierDMGTaken" parent="ModifierHandler" unique_id=1300897544 instance=ExtResource("8_4efjx")]
+type = 1
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
