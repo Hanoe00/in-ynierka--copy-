@@ -1,49 +1,121 @@
 [gd_scene format=3 uid="uid://g624yc83rj3i"]
 
 [ext_resource type="Script" uid="uid://ctrbbwwe0n1an" path="res://scenes/resting_grounds/resting_grounds.gd" id="1_arn4v"]
+[ext_resource type="Resource" uid="uid://147ygad8r7qt" path="res://characters/warrior/warrior.tres" id="2_d8anf"]
+[ext_resource type="PackedScene" uid="uid://b0khl236etps1" path="res://art/resting_grounds_background.tscn" id="2_r4uyd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_52qdk"]
+font_size = 10
+
+[sub_resource type="Animation" id="Animation_r4uyd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UILayer/Ui:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d8anf"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UILayer/Ui:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.20223075, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_fade_out_finished"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_126sj"]
+_data = {
+&"RESET": SubResource("Animation_r4uyd"),
+&"fade_out": SubResource("Animation_d8anf")
+}
 
 [node name="RestingGrounds" type="Control" unique_id=1706197776]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("1_arn4v")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1104075284]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.15686275, 0.15686275, 0.15686275, 0.58431375)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2006246420]
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_arn4v")
+char_stats = ExtResource("2_d8anf")
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1975726217]
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=787928033]
+layer = 0
+
+[node name="RestingGroundsBackground" parent="BackgroundLayer" unique_id=1979164164 instance=ExtResource("2_r4uyd")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=2060558817]
+
+[node name="Ui" type="VBoxContainer" parent="UILayer" unique_id=2006246420]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = 1.0
+offset_right = 42.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 3
+
+[node name="Tittle" type="Label" parent="UILayer/Ui" unique_id=1975726217]
 layout_mode = 2
-text = "RESTING GROUNDS"
+text = "RESTING  GROUNDS"
+label_settings = SubResource("LabelSettings_52qdk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=434449215]
+[node name="Spacer" type="Control" parent="UILayer/Ui" unique_id=1997756617]
+custom_minimum_size = Vector2(20, 10)
 layout_mode = 2
-text = "GO BACK"
+mouse_filter = 2
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="RestButton" type="Button" parent="UILayer/Ui" unique_id=434449215]
+z_index = 2
+custom_minimum_size = Vector2(40, 12)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "REST"
+
+[node name="Description" type="Label" parent="UILayer/Ui" unique_id=1824513063]
+layout_mode = 2
+text = "+30%  HP"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1935817280]
+libraries/ = SubResource("AnimationLibrary_126sj")
+
+[connection signal="pressed" from="UILayer/Ui/RestButton" to="." method="_on_rest_button_pressed"]

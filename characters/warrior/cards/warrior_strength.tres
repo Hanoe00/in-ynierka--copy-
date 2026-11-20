@@ -9,6 +9,7 @@ id = "warrior_strength"
 type = 2
 rarity = 2
 cost = 3
+exhusts = true
 icon = ExtResource("1_lapsp")
 tooltip_text = "[center]At  the  start  of  your  turn,  gain 2 [color='ffdf00']Muscle[/color].[/center]"
 metadata/_custom_type_script = "uid://bxjrcgg8xa84e"

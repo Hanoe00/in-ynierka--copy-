@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bliu8yb57b78h" path="res://scenes/player/player.gd" id="1_gmlin"]
 [ext_resource type="PackedScene" uid="uid://ck5apngrqv0yb" path="res://scenes/ui/stats_ui.tscn" id="2_gmlin"]
 [ext_resource type="Texture2D" uid="uid://3x1adesb4qyy" path="res://art/tile_0097.png" id="2_lvxji"]
+[ext_resource type="PackedScene" uid="uid://bhqfnyc0o30dn" path="res://scenes/StatusHandler/status_handler.tscn" id="4_p47bc"]
 
 [node name="Player" type="Node2D" unique_id=134764940 groups=["player"]]
 script = ExtResource("1_gmlin")
@@ -15,3 +16,12 @@ offset_left = -23.0
 offset_top = 8.0
 offset_right = 67.0
 offset_bottom = 40.0
+
+[node name="StatusHandler" parent="." unique_id=1046878319 node_paths=PackedStringArray("status_owner") instance=ExtResource("4_p47bc")]
+offset_left = -13.0
+offset_top = 19.0
+offset_right = 7.0
+offset_bottom = 20.0
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 0
+status_owner = NodePath("..")

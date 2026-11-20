@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StrenghtStatus" format=3 uid="uid://kt4udqwsy4lv"]
+
+[ext_resource type="Texture2D" uid="uid://k54g1ewjrnt0" path="res://art/tile_0128.png" id="1_2yq1f"]
+[ext_resource type="Script" uid="uid://cdvsfhqeimv36" path="res://Statuses/strenght.gd" id="2_2yq1f"]
+
+[resource]
+script = ExtResource("2_2yq1f")
+id = "strength"
+icon = ExtResource("1_2yq1f")
+metadata/_custom_type_script = "uid://g23uttf4t7s1"

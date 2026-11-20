@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://d33xedhjc84xc"]
 
 [ext_resource type="Script" uid="uid://cj5tocv7fswnl" path="res://scenes/enemy/enemy.gd" id="1_tjssy"]
-[ext_resource type="Texture2D" uid="uid://dd4awsayc7jvh" path="res://art/swords-elite_room.png" id="2_gl05p"]
+[ext_resource type="Texture2D" uid="uid://cybjlpi78x2x3" path="res://art/tile_0120.png" id="2_cwlon"]
 [ext_resource type="Texture2D" uid="uid://b07w88i8xufye" path="res://art/arrow.png" id="3_gl05p"]
 [ext_resource type="PackedScene" uid="uid://ck5apngrqv0yb" path="res://scenes/ui/stats_ui.tscn" id="3_tjssy"]
 [ext_resource type="PackedScene" uid="uid://cwrgje1as61ir" path="res://scenes/ui/intetnt_ui.tscn" id="5_gl05p"]
+[ext_resource type="PackedScene" uid="uid://bhqfnyc0o30dn" path="res://scenes/StatusHandler/status_handler.tscn" id="6_nbhyu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chwvg"]
 
@@ -13,7 +14,7 @@ collision_layer = 4
 script = ExtResource("1_tjssy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1059060886]
-texture = ExtResource("2_gl05p")
+texture = ExtResource("2_cwlon")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=915603393]
 shape = SubResource("RectangleShape2D_chwvg")
@@ -33,6 +34,14 @@ offset_bottom = 41.0
 [node name="IntetntUI" parent="." unique_id=546293232 instance=ExtResource("5_gl05p")]
 offset_top = -24.0
 offset_bottom = -10.0
+
+[node name="StatusHandler" parent="." unique_id=1046878319 node_paths=PackedStringArray("status_owner") instance=ExtResource("6_nbhyu")]
+offset_left = -31.0
+offset_top = 19.0
+offset_right = -31.0
+offset_bottom = 19.0
+theme_override_constants/h_separation = 3
+status_owner = NodePath("..")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

@@ -1,8 +1,8 @@
 class_name Room
 extends Resource
 
-#room types
-enum Type {NOT_ASSIGNED, MONSTER, TRESURE, RESTING_GROUNDS, SHOP, BLACKSMITH, BOSS}
+#room types add later ELITE AND BLACKSMITH ROOM
+enum Type {NOT_ASSIGNED, MONSTER, TRESURE, RESTING_GROUNDS, SHOP, BLACKSMITH , BOSS}
 
 #varaibles for each room on a grid
 @export var type: Type #type of room 

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://drsfpnsyw26bj"]
+
+[ext_resource type="Texture2D" uid="uid://b6mkrk2471o2t" path="res://art/fa609.png" id="1_7l3bd"]
+[ext_resource type="Script" uid="uid://cyp5p57tt686v" path="res://scenes/StatusHandler/status_ui.gd" id="1_64b5b"]
+
+[node name="StatusUI" type="Control" unique_id=806117210]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_64b5b")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=740166083]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 0
+offset_right = 5.0
+offset_bottom = 5.0
+texture = ExtResource("1_7l3bd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Duration" type="Label" parent="." unique_id=1267052652]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 11.0
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stacks" type="Label" parent="." unique_id=76703363]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 11.0
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1

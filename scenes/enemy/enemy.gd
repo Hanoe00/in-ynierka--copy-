@@ -10,6 +10,7 @@ const WHITE_SPRITE_MATERIAL :=preload("res://art/white_sprite.tres")
 @onready var arrow: Sprite2D = $arrow
 @onready var stats_ui: StatsUI = $StatsUI 
 @onready var intetnt_ui: IntetntUI = $IntetntUI 
+@onready var status_handler: StatusHnadler = $StatusHandler
 
 var enemy_action_picker : EnemyActionPicker
 var current_action: EnemyAction : set = set_current_action
@@ -76,6 +77,7 @@ func take_damage(damage:int) -> void:
 	tween.finished.connect(func():
 		sprite_2d.material = null
 		if stats.health <=0:
+			Events.enemy_died.emit(self)
 			queue_free())
 
 

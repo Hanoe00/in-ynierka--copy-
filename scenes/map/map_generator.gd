@@ -168,7 +168,7 @@ func _setup_random_room_weights() -> void:
 	random_room_type_weights[Room.Type.SHOP] = MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT  + SHOP_ROOM_WEIGHT
 	random_room_type_weights[Room.Type.BLACKSMITH] = MONSTER_ROOM_WEIGHT + RESTING_GROUNDS_ROOM_WEIGHT + SHOP_ROOM_WEIGHT + BLACKSMITH_ROOM_WEIGHT
 	
-	random_room_type_total_weight = random_room_type_weights[Room.Type.BLACKSMITH]
+	random_room_type_total_weight = random_room_type_weights[Room.Type.SHOP]
 
 func _setup_room_types() -> void:
 	#first floor

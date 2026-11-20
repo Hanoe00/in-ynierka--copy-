@@ -22,6 +22,7 @@ const TRESURE_SCENE := preload("res://scenes/tresure_room/tresure_room.tscn")
 @onready var deck_button: CardPileOpener = %DeckButton
 @onready var deck_view: CardPileView = %DeckView
 @onready var map: Map = $Map
+@onready var health_ui: HealthUI = %HealthUI
 
 var stats: RunStats
 var character : CharacterStats
@@ -77,6 +78,8 @@ func _setup_event_conections() ->void:
 	tresure.pressed.connect(_change_view.bind(TRESURE_SCENE))
 
 func _setup_top_bar() ->void:
+	character.stats_changed.connect(health_ui.update_stats.bind(character))
+	health_ui.update_stats(character)
 	gold_ui.run_stats = stats
 	deck_button.card_pile = character.deck
 	deck_view.card_pile = character.deck
@@ -89,7 +92,7 @@ func _on_map_exited(room: Room) -> void:
 		Room.Type.TRESURE:
 			_change_view(TRESURE_SCENE)
 		Room.Type.RESTING_GROUNDS:
-			_change_view(RESTING_GROUNDS_SCENE)
+			_on_resting_grounds_entered()
 		Room.Type.SHOP:
 			_change_view(SHOP_SCENE)
 		Room.Type.BLACKSMITH:
@@ -112,3 +115,8 @@ func _on_battle_room_entered(room:Room) ->void:
 	battle_scene.char_stats = character
 	battle_scene.battle_stats = room.battle_stats
 	battle_scene.start_battle()
+
+func _on_resting_grounds_entered() ->void:
+	var resting_grounds := _change_view(RESTING_GROUNDS_SCENE) as RestingGrounds
+	resting_grounds.char_stats = character
+	

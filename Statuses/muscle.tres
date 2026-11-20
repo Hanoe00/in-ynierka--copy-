@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MuscleStatus" format=3 uid="uid://du0try6c13h4x"]
+
+[ext_resource type="Texture2D" uid="uid://b6mkrk2471o2t" path="res://art/fa609.png" id="1_lbjis"]
+[ext_resource type="Script" uid="uid://cdf7mai0ob4le" path="res://Statuses/muscle.gd" id="2_lbjis"]
+
+[resource]
+script = ExtResource("2_lbjis")
+id = "muscle"
+type = 2
+stack_type = 1
+stacks = 2
+icon = ExtResource("1_lbjis")
+metadata/_custom_type_script = "uid://g23uttf4t7s1"

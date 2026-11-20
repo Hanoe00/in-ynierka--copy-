@@ -61,8 +61,9 @@ stats = ExtResource("5_icoan")
 position = Vector2(237, 52)
 stats = ExtResource("9_6ofp8")
 
-[node name="PlayerHandler" type="Node" parent="." unique_id=740984526 node_paths=PackedStringArray("hand")]
+[node name="PlayerHandler" type="Node" parent="." unique_id=740984526 node_paths=PackedStringArray("player", "hand")]
 script = ExtResource("8_mxe8n")
+player = NodePath("../Player")
 hand = NodePath("../BattleUI/Hand")
 
 [node name="BattleUI" type="CanvasLayer" parent="." unique_id=410051586 groups=["ui_layer"]]
