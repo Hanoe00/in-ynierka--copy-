@@ -39,3 +39,5 @@ signal resting_grounds_exited
 signal tresure_room_exited
 #battle reword related events
 signal battle_reward_exited
+#relic related events
+signal relic_tooltip_requested(relic: Relic)

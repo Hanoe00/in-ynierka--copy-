@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://3682sshuylap"]
+
+[ext_resource type="Texture2D" uid="uid://dd7e5i81bow73" path="res://art/tile_0115.png" id="1_7o57m"]
+[ext_resource type="Script" uid="uid://gbm8j374470k" path="res://relics/healing_potion.gd" id="2_ifyi4"]
+
+[resource]
+script = ExtResource("2_ifyi4")
+relic_name = "Healing Potion"
+id = "healing_potion"
+type = 2
+character_type = 3
+starter_relic = true
+icon = ExtResource("1_7o57m")
+tooltip = "[color='ffdf00']Endless  Healing  Potion[/color]  At  the  end  of combat,  heal  6  HP."
+metadata/_custom_type_script = "uid://dtlmb2h0baaoa"

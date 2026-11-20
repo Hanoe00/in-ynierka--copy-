@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bniujw7g5cp5v"]
+
+[ext_resource type="Texture2D" uid="uid://bkgxv6e7qpc0q" path="res://art/fa1921.png" id="1_dox61"]
+[ext_resource type="Script" uid="uid://vix10c2if7by" path="res://relics/reinforced_armor.gd" id="2_no180"]
+
+[resource]
+script = ExtResource("2_no180")
+relic_name = "Reinforced Armor"
+id = "reinforced_armor"
+type = 1
+character_type = 3
+icon = ExtResource("1_dox61")
+tooltip = "[color='ffdf00']Reinforced  Armour[/color]  At  the  end  of  your  turn,  gain  3  block."
+metadata/_custom_type_script = "uid://dtlmb2h0baaoa"

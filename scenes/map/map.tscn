@@ -5,11 +5,10 @@
 [ext_resource type="Resource" uid="uid://bey3neuqmnpq1" path="res://battles/battle_stats_pool.tres" id="3_a2pkv"]
 
 [sub_resource type="Gradient" id="Gradient_sxf4j"]
-colors = PackedColorArray(0.56191075, 0.42821276, 0.23592979, 1, 0.74214464, 0.64424473, 0.47851527, 1)
+colors = PackedColorArray(0.58375657, 0.2843221, 0.16393697, 1, 0.26079744, 0.08439151, 0.058333196, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_chwvg"]
 gradient = SubResource("Gradient_sxf4j")
-width = 40
 
 [node name="Map" type="Node2D" unique_id=564674371]
 script = ExtResource("1_tqkkf")

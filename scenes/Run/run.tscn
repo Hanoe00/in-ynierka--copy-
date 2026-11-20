@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://fw0msaygccku" path="res://scenes/ui/card_pile_opener.tscn" id="4_w4jsb"]
 [ext_resource type="Texture2D" uid="uid://6d8uvumpqfb0" path="res://art/deck.png" id="5_68kdb"]
 [ext_resource type="PackedScene" uid="uid://duuocj3ovomu" path="res://scenes/ui/health_ui.tscn" id="5_psd1i"]
+[ext_resource type="PackedScene" uid="uid://3of7twoq32n" path="res://scenes/relic_handler/relic_handler.tscn" id="6_b2dgr"]
 [ext_resource type="PackedScene" uid="uid://dsofv278si2y0" path="res://scenes/ui/card_pile_view.tscn" id="6_psd1i"]
+[ext_resource type="PackedScene" uid="uid://crx6euftpglhg" path="res://scenes/relic_handler/relic_tooltip_popup.tscn" id="10_jbxqc"]
 
 [node name="Run" type="Node" unique_id=113513913]
 script = ExtResource("1_biywv")
@@ -85,9 +87,14 @@ unique_name_in_owner = true
 layout_mode = 2
 show_max_hp = true
 
-[node name="PlaceHolder" type="Control" parent="TopBar/BarItems" unique_id=13780920]
+[node name="RelicHolderContainer" type="CenterContainer" parent="TopBar/BarItems" unique_id=361772748]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="RelicHandler" parent="TopBar/BarItems/RelicHolderContainer" unique_id=1834208027 instance=ExtResource("6_b2dgr")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
 
 [node name="DeckButton" parent="TopBar/BarItems" unique_id=2017666025 node_paths=PackedStringArray("counter") instance=ExtResource("4_w4jsb")]
 unique_name_in_owner = true
@@ -104,5 +111,9 @@ offset_bottom = 7.0
 text = "99"
 
 [node name="DeckView" parent="TopBar" unique_id=682155069 instance=ExtResource("6_psd1i")]
+unique_name_in_owner = true
+visible = false
+
+[node name="RelicTooltipPopup" parent="TopBar" unique_id=953156806 instance=ExtResource("10_jbxqc")]
 unique_name_in_owner = true
 visible = false

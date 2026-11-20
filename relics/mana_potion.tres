@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3 uid="uid://ckna6c7hv2caa"]
+
+[ext_resource type="Texture2D" uid="uid://c6krptm85dt18" path="res://art/tile_0116.png" id="1_8y8jt"]
+[ext_resource type="Script" uid="uid://bxhpda8on8oq2" path="res://relics/mana_potion.gd" id="2_nckqy"]
+
+[resource]
+script = ExtResource("2_nckqy")
+relic_name = "Mana Potion"
+id = "mana_potion"
+type = 4
+icon = ExtResource("1_8y8jt")
+tooltip = "[color='ffdf00']Reachargable  Mana  Potion[/color]  At  the  start  of  combat,  gain  1  mana."
+metadata/_custom_type_script = "uid://dtlmb2h0baaoa"

@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b8gy62iune8t5"]
+
+[ext_resource type="Script" uid="uid://u53iqglv77ej" path="res://scenes/relic_handler/relic_ui.gd" id="1_m2800"]
+[ext_resource type="Texture2D" uid="uid://bkgxv6e7qpc0q" path="res://art/fa1921.png" id="1_xpdeu"]
+[ext_resource type="Material" uid="uid://djooaqb1dpyjg" path="res://art/white_sprite.tres" id="2_m2800"]
+
+[sub_resource type="Animation" id="Animation_v7f4x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:material")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_fbdia"]
+resource_name = "flash"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:material")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [null, ExtResource("2_m2800"), null]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u80kx"]
+_data = {
+&"RESET": SubResource("Animation_v7f4x"),
+&"flash": SubResource("Animation_fbdia")
+}
+
+[node name="RelicUI" type="Control" unique_id=1924971976]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_m2800")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1300634888]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+pivot_offset = Vector2(8, 8)
+texture = ExtResource("1_xpdeu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1367978276]
+root_node = NodePath("../Icon")
+libraries/ = SubResource("AnimationLibrary_u80kx")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
