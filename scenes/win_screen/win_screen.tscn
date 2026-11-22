@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dmoibm3j0e7us"]
+
+[ext_resource type="Script" uid="uid://b08t2a7x4kamr" path="res://scenes/win_screen/win_screen.gd" id="1_1d1ta"]
+[ext_resource type="Texture2D" uid="uid://3x1adesb4qyy" path="res://art/tile_0097.png" id="2_8vb36"]
+[ext_resource type="Theme" uid="uid://b33dsfpy1on7u" path="res://main_theme.tres" id="3_6ojrk"]
+
+[sub_resource type="Gradient" id="Gradient_fe2o3"]
+colors = PackedColorArray(0.5027213, 0.23968229, 0.13277927, 1, 0.23399544, 0.108445324, 0.05337137, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_52qdk"]
+gradient = SubResource("Gradient_fe2o3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_chwvg"]
+font_size = 12
+
+[node name="WinScreen" type="Control" unique_id=2138703305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1d1ta")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1334793844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_52qdk")
+
+[node name="CharacterPortrait" type="TextureRect" parent="." unique_id=919426846]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 43.0
+offset_right = 96.0
+offset_bottom = 103.0
+texture = ExtResource("2_8vb36")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1501353675]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -35.0
+offset_right = 85.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1260267581]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "THE  WARRIOR  HAS  WON!"
+label_settings = SubResource("LabelSettings_chwvg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="VBoxContainer" unique_id=2015035032]
+custom_minimum_size = Vector2(60, 14)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("3_6ojrk")
+text = "MAIN  MENU"
+
+[connection signal="pressed" from="VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

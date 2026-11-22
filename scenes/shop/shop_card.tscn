@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bbxywk0yuix0y"]
+
+[ext_resource type="PackedScene" uid="uid://ds1sg0cpcmly8" path="res://scenes/ui/card_menu_ui.tscn" id="1_a0rxg"]
+[ext_resource type="Script" uid="uid://bqwp4atpvnp1c" path="res://scenes/shop/shop_card.gd" id="1_q5376"]
+[ext_resource type="Texture2D" uid="uid://db5r4w32tbemi" path="res://art/coins-shop_room.png" id="2_q5376"]
+[ext_resource type="Resource" uid="uid://cisxpqsxcpen3" path="res://characters/warrior/cards/warrior_slash.tres" id="2_w7nxn"]
+
+[node name="ShopCard" type="VBoxContainer" unique_id=85675951]
+custom_minimum_size = Vector2(40, 54)
+offset_right = 40.0
+offset_bottom = 54.0
+theme_override_constants/separation = 1
+script = ExtResource("1_q5376")
+card = ExtResource("2_w7nxn")
+
+[node name="CardContainer" type="CenterContainer" parent="." unique_id=234578591]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CardMenuUI" parent="CardContainer" unique_id=889920397 instance=ExtResource("1_a0rxg")]
+layout_mode = 2
+
+[node name="Price" type="HBoxContainer" parent="." unique_id=174462794]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="PriceLabel" type="Label" parent="Price" unique_id=1966952765]
+unique_name_in_owner = true
+layout_mode = 2
+text = "999"
+
+[node name="GoldIcon" type="TextureRect" parent="Price" unique_id=520201069]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("2_q5376")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BuyButton" type="Button" parent="." unique_id=724983244]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+text = "BUY
+"
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]

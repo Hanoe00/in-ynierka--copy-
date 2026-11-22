@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="Relic" format=3 uid="uid://bvu6cdp10gkj3"]
+[gd_resource type="Resource" format=3 uid="uid://bvu6cdp10gkj3"]
 
-[ext_resource type="Script" uid="uid://dtlmb2h0baaoa" path="res://custom_resources/relic.gd" id="1_7ufbv"]
 [ext_resource type="Texture2D" uid="uid://dxig2tmh6b5uv" path="res://art/coupons.png" id="1_wkig6"]
+[ext_resource type="Script" uid="uid://dbp70p5gl2t84" path="res://relics/coupons.gd" id="2_usjfh"]
 
 [resource]
-script = ExtResource("1_7ufbv")
+script = ExtResource("2_usjfh")
 relic_name = "coupons"
 id = "coupons"
 type = 3

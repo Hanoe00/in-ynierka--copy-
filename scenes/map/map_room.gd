@@ -11,7 +11,7 @@ const ICONS := {
 	Room.Type.BLACKSMITH: [preload("res://art/anvil-blacksmith_room.png"),Vector2(0.7,0.7)],
 	Room.Type.SHOP: [preload("res://art/coins-shop_room.png"),Vector2(0.9,0.9)],
 	Room.Type.RESTING_GROUNDS: [preload("res://art/hotspring_restinggrounds_room.png"),Vector2(0.7,0.7)],
-	Room.Type.BOSS: [preload("res://icon.svg"),Vector2(0.2,0.2)],
+	Room.Type.BOSS: [preload("res://art/swords-boss_room.png"),Vector2(1.0,1.0)],
 }
 
 @onready var sprite_2d: Sprite2D = $Visuals/Sprite2D

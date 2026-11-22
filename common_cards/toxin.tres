@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://bpo40tfw0hnsb"]
+
+[ext_resource type="Texture2D" uid="uid://ctbwpt43jiq6f" path="res://art/tile_0114.png" id="1_00gs1"]
+[ext_resource type="Script" uid="uid://bxjrcgg8xa84e" path="res://custom_resources/card.gd" id="1_afwg3"]
+
+[resource]
+script = ExtResource("1_afwg3")
+id = "toxin"
+type = 1
+cost = 1
+exhusts = true
+icon = ExtResource("1_00gs1")
+tooltip_text = "[center]Slows  you  down[/center]"
+metadata/_custom_type_script = "uid://bxjrcgg8xa84e"

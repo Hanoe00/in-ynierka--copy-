@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b4xe0am288q3v"]
+
+[ext_resource type="PackedScene" uid="uid://d33xedhjc84xc" path="res://scenes/enemy/enemy.tscn" id="1_nfquh"]
+[ext_resource type="Resource" uid="uid://boc1bw2a8obse" path="res://enemies/cyclopus/cyclopus.tres" id="2_70ibf"]
+
+[node name="Tier_2_Cyclopus" type="Node2D" unique_id=303578181]
+
+[node name="Enemy" parent="." unique_id=48869274 instance=ExtResource("1_nfquh")]
+position = Vector2(196, 74)
+stats = ExtResource("2_70ibf")

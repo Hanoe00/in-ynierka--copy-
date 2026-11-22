@@ -30,13 +30,17 @@ signal status_tooltip_requested(statuses : Array[Status])
 signal map_exited(room:Room)
 
 #shop related events
+signal shop_entered(shop:Shop)
 signal shop_exited
+signal shop_card_bought(card: Card, gold_cost:int)
+signal shop_relic_bought(relic: Relic, gold_cost:int)
 #blacksmith related events
 signal blacksmith_exited
 #resting grounds related events
 signal resting_grounds_exited
 # tresure room related events
-signal tresure_room_exited
+signal tresure_room_exited(found_relic: Relic)
+
 #battle reword related events
 signal battle_reward_exited
 #relic related events

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RunStats" format=3 uid="uid://dhye4285vuwri"]
+
+[ext_resource type="Script" uid="uid://ydt8olb8ebwc" path="res://custom_resources/run_stats.gd" id="1_yg4ld"]
+
+[resource]
+script = ExtResource("1_yg4ld")
+gold = 300
+metadata/_custom_type_script = "uid://ydt8olb8ebwc"

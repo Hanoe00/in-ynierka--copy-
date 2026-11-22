@@ -1,6 +1,122 @@
 [gd_scene format=3 uid="uid://cm0adcejjthys"]
 
 [ext_resource type="Script" uid="uid://dr13nyutntir8" path="res://scenes/tresure_room/tresure_room.gd" id="1_t1f6u"]
+[ext_resource type="PackedScene" uid="uid://ciag4e8gv13wn" path="res://art/battle_background.tscn" id="2_e75y0"]
+[ext_resource type="Script" uid="uid://dtlmb2h0baaoa" path="res://custom_resources/relic.gd" id="2_yqgne"]
+[ext_resource type="Resource" uid="uid://ckl4bjmusic3r" path="res://relics/explosive_barrel.tres" id="3_h5pnd"]
+[ext_resource type="Texture2D" uid="uid://12rsub8hyhej" path="res://art/tresure-tresure_room.png" id="3_ial1l"]
+[ext_resource type="Resource" uid="uid://ckna6c7hv2caa" path="res://relics/mana_potion.tres" id="4_c0hmg"]
+[ext_resource type="Texture2D" uid="uid://bq3g6v6ebg15q" path="res://art/coin_1.png" id="4_orvdd"]
+[ext_resource type="Resource" uid="uid://bniujw7g5cp5v" path="res://relics/reinforced_armor.tres" id="5_5xqy6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s52ph"]
+font_size = 12
+
+[sub_resource type="Animation" id="Animation_e75y0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ial1l"]
+resource_name = "highlight"
+length = 2.0
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(3, 3), Vector2(3.5, 3.5), Vector2(3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_orvdd"]
+resource_name = "open"
+length = 1.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles2D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_tresure_opened"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_orvdd"]
+_data = {
+&"RESET": SubResource("Animation_e75y0"),
+&"highlight": SubResource("Animation_ial1l"),
+&"open": SubResource("Animation_orvdd")
+}
+
+[sub_resource type="Curve" id="Curve_ohcv3"]
+_data = [Vector2(0, 0.17977536), 0.0, 0.0, 0, 0, Vector2(0.22905028, 1), 0.0, 0.0, 0, 0, Vector2(0.87150836, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_j2pjv"]
+curve = SubResource("Curve_ohcv3")
+
+[sub_resource type="Curve" id="Curve_s52ph"]
+_data = [Vector2(0, 0.3370787), 0.0, 0.0, 0, 0, Vector2(0.4357542, 1), 0.0, 0.0, 0, 0, Vector2(0.7988827, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.17977536), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_xwjma"]
+curve = SubResource("Curve_s52ph")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_chwvg"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 70.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 98, 0)
+scale_curve = SubResource("CurveTexture_xwjma")
+alpha_curve = SubResource("CurveTexture_j2pjv")
 
 [node name="TresureRoom" type="Control" unique_id=1706197776]
 layout_mode = 3
@@ -11,8 +127,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_t1f6u")
+tresure_relic_pool = Array[ExtResource("2_yqgne")]([ExtResource("3_h5pnd"), ExtResource("4_c0hmg"), ExtResource("5_5xqy6")])
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1104075284]
+[node name="BattleBackground" parent="." unique_id=1909237662 instance=ExtResource("2_e75y0")]
+
+[node name="BackgroundDimmer" type="ColorRect" parent="." unique_id=205590835]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,30 +139,56 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.15686275, 0.15686275, 0.15686275, 0.58431375)
+color = Color(0.15686275, 0.15686275, 0.15686275, 0.56078434)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2006246420]
+[node name="Label" type="Label" parent="." unique_id=40368335]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.5
+offset_top = 11.0
+offset_right = 24.5
+offset_bottom = 24.0
+grow_horizontal = 2
+text = "TRESURE"
+label_settings = SubResource("LabelSettings_s52ph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TresureChest" type="TextureRect" parent="." unique_id=1042484652]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -16.0
+offset_top = -4.0
+offset_right = 24.0
+offset_bottom = 36.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset = Vector2(20, 20)
+mouse_filter = 0
+texture = ExtResource("3_ial1l")
+stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1975726217]
-layout_mode = 2
-text = "TRESURE  ROOM"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TresureChest" unique_id=1282828275]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_orvdd")
+autoplay = &"highlight"
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=434449215]
-layout_mode = 2
-text = "GO BACK"
+[node name="GPUParticles2D" type="GPUParticles2D" parent="TresureChest" unique_id=1264893659]
+position = Vector2(18.333334, 17)
+emitting = false
+amount = 20
+texture = ExtResource("4_orvdd")
+lifetime = 0.2
+one_shot = true
+speed_scale = 0.4
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_chwvg")
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="gui_input" from="TresureChest" to="." method="_on_tresure_chest_gui_input"]

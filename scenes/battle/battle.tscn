@@ -91,8 +91,8 @@ offset_bottom = -23.0
 char_stats = ExtResource("5_mxe8n")
 
 [node name="Tooltip" parent="BattleUI" unique_id=690701152 instance=ExtResource("12_icoan")]
-offset_top = 2.0
-offset_bottom = 38.0
+offset_top = 12.0
+offset_bottom = 48.0
 
 [node name="EndTurnButton" type="Button" parent="BattleUI" unique_id=1442060437]
 unique_name_in_owner = true

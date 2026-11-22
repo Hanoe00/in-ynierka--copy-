@@ -10,6 +10,7 @@ const CARD_TEXT := "Add  new  card"
 
 @export var run_stats: RunStats
 @export var character_stats: CharacterStats
+@export var relic_handler :RelicHandler
 
 @onready var rewards: VBoxContainer = %Rewards
 
@@ -39,6 +40,13 @@ func add_card_reward() ->void:
 	card_reward.pressed.connect(_show_card_rewards)
 	rewards.add_child.call_deferred(card_reward)
 
+func add_relic_reward(relic :Relic) ->void:
+	var relic_reward := REWARD_BUTTON.instantiate() as RewardButton
+	relic_reward.reward_icon = relic.icon
+	relic_reward.reward_text = relic.relic_name
+	relic_reward.pressed.connect(_on_relic_reward_taken.bind(relic))
+	rewards.add_child.call_deferred(relic_reward)
+
 func _show_card_rewards() ->void:
 	if not run_stats or not character_stats:
 		return
@@ -49,7 +57,7 @@ func _show_card_rewards() ->void:
 	var available_cards : Array[Card] = character_stats.draftable_cards.cards.duplicate(true)
 	for i in run_stats.card_rewards:
 		_setup_card_chances()
-		var roll := randf_range(0.0,card_reward_total_weight)
+		var roll := Rng.instance.randf_range(0.0,card_reward_total_weight)
 		for rarity :Card.Rarity in card_rarity_weights:
 			if card_rarity_weights[rarity] >roll:
 				_modify_weigths(rarity)
@@ -77,7 +85,7 @@ func _get_random_available_card(available_cards : Array[Card], with_rarity: Card
 		func(card:Card):
 			return card.rarity == with_rarity
 	)
-	return all_possible_cards.pick_random()
+	return Rng.array_pick_random(all_possible_cards)
 
 func _on_gold_reward_taken(amount: int) ->void:
 	if not run_stats:
@@ -88,6 +96,11 @@ func _on_card_reward_taken(card: Card) ->void:
 	if not character_stats or not card:
 		return
 	character_stats.deck.add_card(card)
+
+func _on_relic_reward_taken(relic : Relic) ->void:
+	if not relic or not relic_handler:
+		return
+	relic_handler.add_relic(relic)
 
 func _on_go_back_button_pressed() -> void:
 	Events.battle_reward_exited.emit()

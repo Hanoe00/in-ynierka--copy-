@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleStats" format=3 uid="uid://d187tm0vb4200"]
+
+[ext_resource type="Script" uid="uid://b6bx3vc2o5ra1" path="res://custom_resources/battle_stats.gd" id="1_7sv37"]
+[ext_resource type="PackedScene" uid="uid://b4xe0am288q3v" path="res://battles/tier_2_cyclopus.tscn" id="1_o537q"]
+
+[resource]
+script = ExtResource("1_7sv37")
+battle_tier = 2
+weight = 10.0
+enemies = ExtResource("1_o537q")
+metadata/_custom_type_script = "uid://b6bx3vc2o5ra1"

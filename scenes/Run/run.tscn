@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://3of7twoq32n" path="res://scenes/relic_handler/relic_handler.tscn" id="6_b2dgr"]
 [ext_resource type="PackedScene" uid="uid://dsofv278si2y0" path="res://scenes/ui/card_pile_view.tscn" id="6_psd1i"]
 [ext_resource type="PackedScene" uid="uid://crx6euftpglhg" path="res://scenes/relic_handler/relic_tooltip_popup.tscn" id="10_jbxqc"]
+[ext_resource type="Script" uid="uid://c0d2c2c0bm00a" path="res://scenes/Run/pause_menu.gd" id="11_wmr4r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_52qdk"]
 
 [node name="Run" type="Node" unique_id=113513913]
 script = ExtResource("1_biywv")
@@ -80,10 +83,12 @@ grow_horizontal = 2
 
 [node name="GoldUI" parent="TopBar/BarItems" unique_id=837357112 instance=ExtResource("4_68kdb")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 10)
 layout_mode = 2
 
 [node name="HealthUI" parent="TopBar/BarItems" unique_id=1950491524 instance=ExtResource("5_psd1i")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(35, 15)
 layout_mode = 2
 show_max_hp = true
 
@@ -117,3 +122,54 @@ visible = false
 [node name="RelicTooltipPopup" parent="TopBar" unique_id=953156806 instance=ExtResource("10_jbxqc")]
 unique_name_in_owner = true
 visible = false
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1247875643]
+process_mode = 3
+layer = 5
+visible = false
+script = ExtResource("11_wmr4r")
+
+[node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=1618991816]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1882353, 0.03137255, 0.015686275, 0.92156863)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=2062750289]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -25.5
+offset_right = 50.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PauseMenu/VBoxContainer" unique_id=1553617706]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_52qdk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu/VBoxContainer" unique_id=1733510951]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="PauseMenu/VBoxContainer/HBoxContainer" unique_id=26596057]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 14)
+layout_mode = 2
+text = "BACK"
+
+[node name="MenuButton" type="Button" parent="PauseMenu/VBoxContainer/HBoxContainer" unique_id=1100853265]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 14)
+layout_mode = 2
+text = "MAIN  MENU"

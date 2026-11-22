@@ -1,6 +1,65 @@
 [gd_scene format=3 uid="uid://drexugdss0uca"]
 
 [ext_resource type="Script" uid="uid://b515m8snu4aip" path="res://scenes/shop/shop.gd" id="1_100s2"]
+[ext_resource type="Texture2D" uid="uid://oysvtay112kb" path="res://art/tile_0086.png" id="2_7lxhl"]
+[ext_resource type="Script" uid="uid://dtlmb2h0baaoa" path="res://custom_resources/relic.gd" id="2_8qn5i"]
+[ext_resource type="Resource" uid="uid://bvu6cdp10gkj3" path="res://relics/coupons.tres" id="3_dww4p"]
+[ext_resource type="Texture2D" uid="uid://deh04dpmxjfcu" path="res://art/tile_0086-blink.png" id="3_jp048"]
+[ext_resource type="Resource" uid="uid://ckl4bjmusic3r" path="res://relics/explosive_barrel.tres" id="4_g6lcs"]
+[ext_resource type="PackedScene" uid="uid://bbxywk0yuix0y" path="res://scenes/shop/shop_card.tscn" id="4_jp048"]
+[ext_resource type="Resource" uid="uid://ckna6c7hv2caa" path="res://relics/mana_potion.tres" id="5_131kw"]
+[ext_resource type="PackedScene" uid="uid://bhht34fspoit4" path="res://scenes/ui/card_tooltip_popup.tscn" id="5_ctpgp"]
+[ext_resource type="PackedScene" uid="uid://dvx58oh3su2tq" path="res://scenes/shop/shop_relic.tscn" id="5_ptf86"]
+[ext_resource type="Resource" uid="uid://bniujw7g5cp5v" path="res://relics/reinforced_armor.tres" id="6_xoc10"]
+[ext_resource type="PackedScene" uid="uid://d2uyx85dgwbld" path="res://scenes/modifyer_handler/modifier_handler.tscn" id="12_g6lcs"]
+[ext_resource type="PackedScene" uid="uid://cajqxhb4ho802" path="res://scenes/modifyer_handler/modifier.tscn" id="13_131kw"]
+
+[sub_resource type="Gradient" id="Gradient_fe2o3"]
+colors = PackedColorArray(0.5027213, 0.23968229, 0.13277927, 1, 0.23399544, 0.108445324, 0.05337137, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_100s2"]
+gradient = SubResource("Gradient_fe2o3")
+
+[sub_resource type="Animation" id="Animation_ctpgp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShopKeeper:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_7lxhl")]
+}
+
+[sub_resource type="Animation" id="Animation_ptf86"]
+resource_name = "blink"
+length = 0.15
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShopKeeper:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_jp048"), ExtResource("2_7lxhl")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ge4d2"]
+_data = {
+&"RESET": SubResource("Animation_ctpgp"),
+&"blink": SubResource("Animation_ptf86")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_52qdk"]
+font_size = 14
 
 [node name="Shop" type="Control" unique_id=1706197776]
 layout_mode = 3
@@ -11,39 +70,122 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_100s2")
+shop_relics = Array[ExtResource("2_8qn5i")]([ExtResource("3_dww4p"), ExtResource("4_g6lcs"), ExtResource("5_131kw"), ExtResource("6_xoc10")])
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1104075284]
-layout_mode = 1
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=183063811]
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer" unique_id=766349294]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-color = Color(0.15686275, 0.15686275, 0.15686275, 0.58431375)
+texture = SubResource("GradientTexture1D_100s2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2006246420]
-layout_mode = 1
+[node name="DecorLayer" type="CanvasLayer" parent="." unique_id=2013733326]
+
+[node name="ShopKeeper" type="TextureRect" parent="DecorLayer" unique_id=1233989057]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -80.0
+offset_right = 83.0
+grow_vertical = 0
+texture = ExtResource("2_7lxhl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShopkeeperAnimation" type="AnimationPlayer" parent="DecorLayer" unique_id=502973931]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_ge4d2")
+
+[node name="BlinkTimer" type="Timer" parent="DecorLayer" unique_id=360659084]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=854573787]
+layer = 2
+
+[node name="Title" type="Label" parent="UILayer" unique_id=1593269185]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -107.0
+offset_top = -49.0
+offset_right = -67.0
+offset_bottom = -34.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1975726217]
-layout_mode = 2
 text = "SHOP"
+label_settings = SubResource("LabelSettings_52qdk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=434449215]
-layout_mode = 2
-text = "GO BACK"
+[node name="BackButton" type="Button" parent="UILayer" unique_id=1420455735]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.0
+offset_top = -26.0
+offset_right = -67.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LEAVE"
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="ShopContent" type="VBoxContainer" parent="UILayer" unique_id=1239193285]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -51.0
+offset_right = 115.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cards" type="HBoxContainer" parent="UILayer/ShopContent" unique_id=1975285747]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ShopCard" parent="UILayer/ShopContent/Cards" unique_id=85675951 instance=ExtResource("4_jp048")]
+layout_mode = 2
+
+[node name="ShopCard2" parent="UILayer/ShopContent/Cards" unique_id=137727313 instance=ExtResource("4_jp048")]
+layout_mode = 2
+
+[node name="ShopCard3" parent="UILayer/ShopContent/Cards" unique_id=1045997750 instance=ExtResource("4_jp048")]
+layout_mode = 2
+
+[node name="Relics" type="HBoxContainer" parent="UILayer/ShopContent" unique_id=392454719]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ShopRelic" parent="UILayer/ShopContent/Relics" unique_id=1374850608 instance=ExtResource("5_ptf86")]
+layout_mode = 2
+
+[node name="ShopRelic2" parent="UILayer/ShopContent/Relics" unique_id=379022579 instance=ExtResource("5_ptf86")]
+layout_mode = 2
+
+[node name="ShopRelic3" parent="UILayer/ShopContent/Relics" unique_id=598418881 instance=ExtResource("5_ptf86")]
+layout_mode = 2
+
+[node name="CardTooltipPopup" parent="UILayer" unique_id=953156806 instance=ExtResource("5_ctpgp")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ModifierHandler" parent="." unique_id=911264137 instance=ExtResource("12_g6lcs")]
+
+[node name="ShopCostModifier" parent="ModifierHandler" unique_id=583609420 instance=ExtResource("13_131kw")]
+type = 3
+
+[connection signal="pressed" from="UILayer/BackButton" to="." method="_on_back_button_pressed"]
