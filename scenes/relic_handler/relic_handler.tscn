@@ -23,7 +23,7 @@ stretch_mode = 5
 flip_h = true
 
 [node name="RelicsControl" type="Control" parent="." unique_id=1074717786 node_paths=PackedStringArray("left_button", "right_button")]
-custom_minimum_size = Vector2(88, 0)
+custom_minimum_size = Vector2(72, 0)
 clip_contents = true
 layout_mode = 2
 script = ExtResource("3_dumv5")
@@ -53,10 +53,10 @@ layout_mode = 2
 [node name="RelicUI5" parent="RelicsControl/Relics" unique_id=85894657 instance=ExtResource("4_dxoqm")]
 layout_mode = 2
 
-[node name="RelicUI6" parent="RelicsControl/Relics" unique_id=1693995563 instance=ExtResource("4_dxoqm")]
+[node name="RelicUI7" parent="RelicsControl/Relics" unique_id=21720981 instance=ExtResource("4_dxoqm")]
 layout_mode = 2
 
-[node name="RelicUI7" parent="RelicsControl/Relics" unique_id=21720981 instance=ExtResource("4_dxoqm")]
+[node name="RelicUI6" parent="RelicsControl/Relics" unique_id=1693995563 instance=ExtResource("4_dxoqm")]
 layout_mode = 2
 
 [node name="RelicUI8" parent="RelicsControl/Relics" unique_id=329879057 instance=ExtResource("4_dxoqm")]

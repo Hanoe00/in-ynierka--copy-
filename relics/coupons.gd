@@ -19,7 +19,7 @@ func deactivate_relic(_owner :RelicUI) ->void:
 func add_shop_modifier(shop:Shop) ->void:
 	relic_ui.flash()
 	var shop_cost_modifier := shop.modifier_handler.get_modifier(Modifier.Type.SHOP_COST)
-	assert(shop_cost_modifier, "N shop cost modifier in shop")
+	assert(shop_cost_modifier, "No shop cost modifier in shop")
 	var coupons_modifier_value := shop_cost_modifier.get_value("coupons")
 	if not coupons_modifier_value:
 		coupons_modifier_value = ModifierValue.create_new_modifier("coupons", ModifierValue.Type.PERCENT_BASED)

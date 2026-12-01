@@ -23,3 +23,4 @@ func reset_weights() ->void:
 	common_weight = BASE_COMMON_WEIGHT
 	uncommon_weight =BASE_UNCOMMON_WEIGHT
 	rare_weight = BASE_RARE_WEIGHT
+ 

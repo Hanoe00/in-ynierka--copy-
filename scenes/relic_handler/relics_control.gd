@@ -1,8 +1,8 @@
 class_name RelicControl
 extends Control
 
-const RELICS_PER_PAGE := 5
-const TWEEN_SCROLL_DURATION := 0.2
+const RELICS_PER_PAGE := 4
+const TWEEN_SCROLL_DURATION := 0.3
 
 @export var left_button: TextureButton
 @export var right_button: TextureButton
